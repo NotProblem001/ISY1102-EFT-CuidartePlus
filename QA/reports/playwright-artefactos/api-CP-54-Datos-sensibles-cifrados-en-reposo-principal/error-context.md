@@ -1,0 +1,151 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: api.spec.mjs >> CP-54 Datos sensibles cifrados en reposo
+- Location: tests\base.mjs:71:3
+
+# Error details
+
+```
+Error: expect(received).not.toContain(expected) // indexOf
+
+Expected substring: not "Penicilina"
+Received string:        "Penicilina QA"
+```
+
+# Test source
+
+```ts
+  106 |   med(`HTTP ${r.status}; rol ${r.json?.rol_nombre}; ${a} evento(s) de auditoría`, r.ev);
+  107 |   expect(r.json?.rol_nombre).toBe("medico"); expect(a).toBe(1);
+  108 | });
+  109 | cp("CP-39", "Administrador elimina un usuario y queda auditado", { req: "RF-2.8 / RF-5.1", tipo: "Funcional", tecnica: "Basada en especificación", entrada: "DELETE /usuarios/{id} como administrador", esperado: "HTTP 200 y evento USUARIOS_ELIMINAR", sev: "Alta", cvss: "—", ref: "CWE-755 · A10:2025" }, async ({ med }) => {
+  110 |   const u = await crearUsuario(T.admin, 3);
+  111 |   const r = await http("DELETE", `/usuarios/${u.id}`, { token: T.admin });
+  112 |   const queda = sql(`SELECT count(*) FROM usuarios WHERE id=${u.id}`), a = auditoria(`USUARIOS_ELIMINAR%ID ${u.id}`);
+  113 |   med(`HTTP ${r.status}, pero el usuario ${queda === "0" ? "sí se eliminó" : "sigue existiendo"}; ${a} eventos de auditoría`, r.ev);
+  114 |   expect(r.status).toBe(200); expect(a).toBe(1);
+  115 | });
+  116 | 
+  117 | /* ---------- Pacientes y exámenes ---------- */
+  118 | cp("CP-40", "Médico edita la ficha de un paciente", { req: "RF-2.4 / RF-5.1", tipo: "Funcional", tecnica: "Basada en especificación", entrada: "PUT /pacientes/{id} con teléfono y alergias", esperado: "HTTP 200, datos persistidos y auditados", sev: "Alta", cvss: "—", ref: "" }, async ({ med }) => {
+  119 |   const f = (await http("POST", "/pacientes", { token: T.medico, body: fichaNueva() })).json;
+  120 |   const r = await http("PUT", `/pacientes/${f.id}`, { token: T.medico, body: { telefono: "+56922222222", alergias: "Látex QA" } });
+  121 |   const db = sql(`SELECT telefono||'/'||alergias FROM pacientes WHERE id=${f.id}`), a = auditoria(`PACIENTES_ACTUALIZAR%ID ${f.id}%`);
+  122 |   med(`HTTP ${r.status}; BD: ${db}; ${a} evento(s)`, r.ev);
+  123 |   expect(db).toBe("+56922222222/Látex QA"); expect(a).toBe(1);
+  124 | });
+  125 | cp("CP-41", "Alta de paciente rechaza RUT duplicado", { req: "RF-2.3", tipo: "Funcional", tecnica: "Partición de equivalencia", entrada: "Mismo RUT dos veces", esperado: "Segundo intento HTTP 400/409 con mensaje claro", sev: "Media", cvss: "—", ref: "" }, async ({ med }) => {
+  126 |   const f = fichaNueva(), a = await http("POST", "/pacientes", { token: T.medico, body: f }), b = await http("POST", "/pacientes", { token: T.medico, body: { ...f, email: `${unico("x")}@cuidarte.test` } });
+  127 |   med(`Primero ${a.status}; duplicado ${b.status}: ${b.json?.glosa || b.json?.error}`, b.ev);
+  128 |   expect(a.status).toBe(201); expect([400, 409]).toContain(b.status);
+  129 | });
+  130 | cp("CP-42", "Médico edita un examen registrado", { req: "RF-3.2 / RF-5.1", tipo: "Funcional", tecnica: "Basada en especificación", entrada: "PUT /examenes/{id} con nuevo diagnóstico", esperado: "HTTP 200, cambio persistido y auditado", sev: "Alta", cvss: "—", ref: "" }, async ({ med }) => {
+  131 |   const e = await examenNuevo(T.medico, 2);
+  132 |   const r = await http("PUT", `/examenes/${e.id}`, { token: T.medico, body: { diagnosis: "[QA] editado" } });
+  133 |   const a = auditoria(`EXAMENES_ACTUALIZAR%ID ${e.id}`);
+  134 |   med(`HTTP ${r.status}; diagnóstico «${r.json?.diagnosis}»; ${a} evento(s)`, r.ev);
+  135 |   expect(r.json?.diagnosis).toBe("[QA] editado"); expect(a).toBe(1);
+  136 | });
+  137 | cp("CP-43", "Médico elimina un examen y un documento", { req: "RF-3.3", tipo: "Funcional", tecnica: "Basada en especificación", entrada: "DELETE /documentos/{id} y DELETE /examenes/{id} como médico", esperado: "HTTP 200 en ambas operaciones", sev: "Alta", cvss: "—", ref: "RF-3.3" }, async ({ med }) => {
+  138 |   const e = await examenNuevo(T.medico, 2), d = (await subir(T.medico, e.id, 2, [["a.pdf", pdf()]])).json.documentos[0];
+  139 |   const a = await http("DELETE", `/documentos/${d.id}`, { token: T.medico }), b = await http("DELETE", `/examenes/${e.id}`, { token: T.medico });
+  140 |   med(`Documento HTTP ${a.status}; examen HTTP ${b.status}`, a.ev, b.ev);
+  141 |   expect([a.status, b.status]).toEqual([200, 200]);
+  142 | });
+  143 | cp("CP-44", "La eliminación de un examen es lógica", { req: "RF-3.3", tipo: "Normativo", tecnica: "Verificación en BD", entrada: "DELETE /examenes/{id} como administrador", esperado: "El registro queda marcado como eliminado y se conserva en la BD", sev: "Alta", cvss: "—", ref: "Ley 20.584 art. 13 (conservación 15 años)" }, async ({ med }) => {
+  144 |   const e = await examenNuevo(T.medico, 2); await subir(T.medico, e.id, 2, [["a.pdf", pdf()]]);
+  145 |   const r = await http("DELETE", `/examenes/${e.id}`, { token: T.admin });
+  146 |   const n = sql(`SELECT (SELECT count(*) FROM examen_medico WHERE id=${e.id})||' examen, '||(SELECT count(*) FROM documentos_examen WHERE examen_medico_id=${e.id})||' documentos'`);
+  147 |   med(`HTTP ${r.status}; filas restantes en BD: ${n} (borrado físico en cascada)`, r.ev, n);
+  148 |   expect(n.startsWith("1")).toBe(true);
+  149 | });
+  150 | cp("CP-45", "Administrador opera sobre exámenes (acceso completo)", { req: "RB-2", tipo: "Funcional", tecnica: "Basada en especificación", entrada: "Crear, leer, editar y eliminar un examen como administrador", esperado: "Las cuatro operaciones responden 2xx", sev: "Alta", cvss: "—", ref: "" }, async ({ med }) => {
+  151 |   const c = await http("POST", "/examenes", { token: T.admin, body: { tipo_examen_medico_id: 1, paciente_id: 2, diagnosis: "[QA] admin" } }), id = c.json?.id;
+  152 |   const s = [c.status, (await http("GET", `/examenes/${id}`, { token: T.admin })).status, (await http("PUT", `/examenes/${id}`, { token: T.admin, body: { notas: "x" } })).status, (await http("DELETE", `/examenes/${id}`, { token: T.admin })).status];
+  153 |   med(`Crear/leer/editar/eliminar: ${s.join("/")}`, c.ev); expect(s).toEqual([201, 200, 200, 200]);
+  154 | });
+  155 | cp("CP-46", "Paciente lista sus exámenes con sus documentos", { req: "RF-4.1", tipo: "Funcional", tecnica: "Basada en especificación", entrada: "GET /examenes y /documentos/examen/{id} como paciente", esperado: "HTTP 200 con el examen propio y 2 documentos", sev: "Alta", cvss: "—", ref: "" }, async ({ med }) => {
+  156 |   const e = await examenNuevo(T.medico, 1); await subir(T.medico, e.id, 1, [["a.pdf", pdf()], ["b.pdf", pdf()]]);
+  157 |   const l = await http("GET", "/examenes", { token: T.paciente }), d = await http("GET", `/documentos/examen/${e.id}`, { token: T.paciente });
+  158 |   med(`Lista HTTP ${l.status}, contiene el examen: ${l.json?.some?.((x) => x.id === e.id) ? "sí" : "no"}; documentos HTTP ${d.status} (${d.json?.length})`, l.ev, d.ev);
+  159 |   expect(l.json.some((x) => x.id === e.id)).toBe(true); expect(d.json).toHaveLength(2);
+  160 | });
+  161 | cp("CP-47", "Paciente abre el detalle de su propio examen", { req: "RF-4.1", tipo: "Funcional (regresión)", tecnica: "Basada en cambios", entrada: "GET /examenes/{id} propio como paciente", esperado: "HTTP 200 con el detalle", sev: "Alta", cvss: "—", ref: "CWE-755 · A10:2025" }, async ({ med }) => {
+  162 |   const e = await examenNuevo(T.medico, 1);
+  163 |   const r = await http("GET", `/examenes/${e.id}`, { token: T.paciente }), m = await http("GET", `/examenes/${e.id}`, { token: T.medico });
+  164 |   med(`Paciente HTTP ${r.status} («${r.json?.glosa || "ok"}»); médico HTTP ${m.status}`, r.ev, m.ev.slice(0, 120));
+  165 |   expect(r.status).toBe(200);
+  166 | });
+  167 | 
+  168 | /* ---------- Documentos ---------- */
+  169 | cp("CP-48", "Paciente descarga su documento íntegro y en menos de 10 s", { req: "RF-4.2 / RF-4", tipo: "Funcional", tecnica: "Comparación SHA-256", entrada: "PDF de 9,5 MB subido por el médico", esperado: "Subida y descarga ≤ 10 s; hash idéntico", sev: "Alta", cvss: "—", ref: "" }, async ({ med }) => {
+  170 |   const e = await examenNuevo(T.medico, 1), orig = pdf(9.5 * 1048576), h = (b) => crypto.createHash("sha256").update(b).digest("hex");
+  171 |   const s = await subir(T.medico, e.id, 1, [["grande.pdf", orig]]), d = await http("GET", `/documentos/${s.json.documentos[0].id}`, { token: T.paciente });
+  172 |   med(`Subida ${s.ms} ms, descarga ${d.ms} ms, SHA-256 ${h(orig) === h(d.buf) ? "idéntico" : "distinto"} (${h(d.buf).slice(0, 12)}…)`, s.ev, d.ev);
+  173 |   expect(s.ms).toBeLessThan(10000); expect(d.ms).toBeLessThan(10000); expect(h(d.buf)).toBe(h(orig));
+  174 | });
+  175 | cp("CP-49", "Carga múltiple: 3, 10 y 11 archivos", { req: "ERS 2.2 / RF-3.2", tipo: "Funcional", tecnica: "Valores límite", entrada: "Lotes de 3, 10 y 11 PDF", esperado: "3 y 10 aceptados; 11 rechazado con error 4xx controlado", sev: "Baja", cvss: "—", ref: "CWE-755" }, async ({ med }) => {
+  176 |   const e = await examenNuevo(T.medico, 2), lote = (k) => Array.from({ length: k }, (_, i) => [`d${i}.pdf`, pdf()]);
+  177 |   const r = []; for (const k of [3, 10, 11]) r.push(await subir(T.medico, e.id, 2, lote(k)));
+  178 |   med(`3 → ${r[0].status} · 10 → ${r[1].status} · 11 → ${r[2].status}`, ...r.map((x) => x.ev.slice(0, 200)));
+  179 |   expect(r[0].status).toBe(201); expect(r[1].status).toBe(201); expect(r[2].status >= 400 && r[2].status < 500).toBe(true);
+  180 | });
+  181 | cp("CP-50", "Formatos de documento admitidos", { req: "RF-4.3", tipo: "Funcional (regresión)", tecnica: "Partición de equivalencia", entrada: "PDF, DOC, PPT, JPG y PNG", esperado: "Los cinco formatos se aceptan (HTTP 201)", sev: "Alta", cvss: "—", ref: "RF-4.3" }, async ({ med }) => {
+  182 |   const e = await examenNuevo(T.medico, 2);
+  183 |   const f = [["PDF", "a.pdf", "application/pdf"], ["DOC", "a.doc", "application/msword"], ["PPT", "a.ppt", "application/vnd.ms-powerpoint"], ["JPG", "a.jpg", "image/jpeg"], ["PNG", "a.png", "image/png"]], r = [];
+  184 |   for (const [et, nom, tipo] of f) r.push([et, await subir(T.medico, e.id, 2, [[nom, pdf(), tipo]])]);
+  185 |   med(r.map(([t, x]) => `${t}: ${x.status}`).join(" · "), ...r.map(([t, x]) => `${t} ${x.ev.slice(0, 180)}`));
+  186 |   expect(r.filter(([, x]) => x.status !== 201).map(([t]) => t)).toEqual([]);
+  187 | });
+  188 | cp("CP-51", "Límite de 10 MB por archivo", { req: "RF-4.3 / NFR-USAB-3", tipo: "Funcional", tecnica: "Valores límite", entrada: "10 MB exactos y 10 MB + 1 byte", esperado: "Primero 201; segundo 413 o 400", sev: "Baja", cvss: "—", ref: "CWE-755 · A10:2025" }, async ({ med }) => {
+  189 |   const e = await examenNuevo(T.medico, 2), a = await subir(T.medico, e.id, 2, [["a.pdf", pdf(10485760)]]), b = await subir(T.medico, e.id, 2, [["b.pdf", pdf(10485761)]]);
+  190 |   med(`10 MB: ${a.status}; 10 MB + 1 byte: ${b.status} (${b.text.slice(0, 60).replace(/\s+/g, " ")})`, a.ev, b.ev);
+  191 |   expect(a.status).toBe(201); expect([400, 413]).toContain(b.status);
+  192 | });
+  193 | cp("CP-52", "Subida y descarga de documentos quedan auditadas", { req: "RF-5.1", tipo: "Normativo", tecnica: "Basada en especificación", entrada: "Subir y descargar un documento", esperado: "Un evento por cada acción", sev: "Alta", cvss: "5.3", ref: "CWE-778 · A09:2025" }, async ({ med }) => {
+  194 |   const e = await examenNuevo(T.medico, 2), n0 = Number(sql("SELECT count(*) FROM auditoria")), s = await subir(T.medico, e.id, 2, [["a.pdf", pdf()]]), n1 = Number(sql("SELECT count(*) FROM auditoria"));
+  195 |   const d = await http("GET", `/documentos/${s.json.documentos[0].id}`, { token: T.medico }), n2 = Number(sql("SELECT count(*) FROM auditoria"));
+  196 |   med(`Subida: ${n1 - n0} evento; descarga (HTTP ${d.status}): ${n2 - n1} eventos`, s.ev, d.ev);
+  197 |   expect(n1 - n0).toBe(1); expect(n2 - n1).toBe(1);
+  198 | });
+  199 | cp("CP-53", "Documentos en almacenamiento interno referenciados desde la BD", { req: "RF-4.4", tipo: "Funcional", tecnica: "Verificación en BD", entrada: "Columna documentos_examen.documento", esperado: "La BD guarda una referencia, no el binario", sev: "Media", cvss: "—", ref: "RF-4.4" }, async ({ med }) => {
+  200 |   const t = sql("SELECT data_type FROM information_schema.columns WHERE table_name='documentos_examen' AND column_name='documento'");
+  201 |   med(`El binario se guarda en la tabla (tipo ${t}); no hay columna de ruta`, t); expect(t).not.toBe("bytea");
+  202 | });
+  203 | cp("CP-54", "Datos sensibles cifrados en reposo", { req: "NFR-SEG-3", tipo: "Seguridad", tecnica: "Inspección de BD", entrada: "Alergias de una ficha y cabecera de un PDF en la BD", esperado: "Ningún dato clínico legible en la BD", sev: "Alta", cvss: "6.5", ref: "CWE-311 · A04:2025 · Ley 19.628 art. 11" }, async ({ med }) => {
+  204 |   const f = (await http("POST", "/pacientes", { token: T.medico, body: fichaNueva() })).json, e = await examenNuevo(T.medico, f.id); await subir(T.medico, e.id, f.id, [["a.pdf", pdf()]]);
+  205 |   const al = sql(`SELECT alergias FROM pacientes WHERE id=${f.id}`), cab = sql(`SELECT encode(substring(documento from 1 for 8),'escape') FROM documentos_examen WHERE examen_medico_id=${e.id}`);
+> 206 |   med(`En la BD se lee «${al}» y la cabecera «${cab}»`, al, cab); expect(al).not.toContain("Penicilina"); expect(cab).not.toContain("%PDF");
+      |                                                                                  ^ Error: expect(received).not.toContain(expected) // indexOf
+  207 | });
+  208 | 
+  209 | /* ---------- Robustez e inyección ---------- */
+  210 | cp("CP-55", "Inyección SQL en login, búsqueda y parámetros", { req: "NFR-SEG-5", tipo: "Seguridad", tecnica: "Predicción de errores", entrada: "6 cargas (' OR '1'='1, UNION, ;DROP, comentario)", esperado: "Ninguna altera la consulta ni autentica", sev: "Crítica", cvss: "—", ref: "CWE-89" }, async ({ med }) => {
+  211 |   const r = [];
+  212 |   for (const p of ["admin' OR '1'='1", "admin'--", "' UNION SELECT 1,2,3--"]) r.push(await http("POST", "/autenticacion/login", { body: { nombre_usuario: p, password: "' OR '1'='1" } }));
+  213 |   for (const p of ["1' OR '1'='1", "16789456-K'; DROP TABLE auditoria;--"]) r.push(await http("GET", `/pacientes/buscar/rut/${encodeURIComponent(p)}`, { token: T.medico }));
+  214 |   r.push(await http("GET", `/pacientes/${encodeURIComponent("2 OR 1=1")}`, { token: T.medico }));
+  215 |   const tabla = sql("SELECT count(*) > 0 FROM auditoria"), exito = r.filter((x) => x.status < 300);
+  216 |   med(`Códigos: ${r.map((x) => x.status).join("/")}; ninguna carga devolvió datos; tabla auditoria intacta: ${tabla}`, ...r.map((x) => x.ev.slice(0, 160)));
+  217 |   expect(exito).toEqual([]); expect(tabla).toBe("t");
+  218 | });
+  219 | cp("CP-56", "Cifrado TLS en frontend y API", { req: "NFR-SEG-1", tipo: "Seguridad", tecnica: "Inspección de configuración", entrada: "Conexión https:// a los puertos 3334 y 4445", esperado: "Negociación TLS correcta en ambos", sev: "Alta", cvss: "7.4", ref: "CWE-319 · A04:2025" }, async ({ med }) => {
+  220 |   const prueba = async (u) => { try { const r = await fetch(u); return `HTTPS ${r.status}`; } catch (e) { return `sin TLS (${e.cause?.code || e.message})`; } };
+  221 |   const w = await prueba("https://localhost:3334"), a = await prueba(API.replace("http:", "https:"));
+  222 |   med(`Web: ${w}; API: ${a}`, w, a); expect(w).toContain("HTTPS"); expect(a).toContain("HTTPS");
+  223 | });
+  224 | cp("CP-57", "La especificación OpenAPI cubre los endpoints reales", { req: "ERS 3.1.2", tipo: "Mantenibilidad", tecnica: "Comparación código y contrato", entrada: "openapi.json frente a los routers Express", esperado: "100 % de los endpoints documentados", sev: "Baja", cvss: "—", ref: "ISO/IEC 25010 Mantenibilidad" }, async ({ med }) => {
+  225 |   const doc = (await http("GET", "/openapi.json")).json.paths, pub = new Set(Object.entries(doc).flatMap(([p, ms]) => Object.keys(ms).map((m) => `${m} ${p.replace(/\{[^}]+\}/g, "{}").replace(/\/$/, "")}`)));
+  226 |   const base = { "audit.js": "/auditoria", "auth.js": "/autenticacion", "documentos.js": "/documentos", "examenes.js": "/examenes", "pacientes.js": "/pacientes", "roles.js": "/roles", "tipo-examen.js": "/tipo-examen", "users.js": "/usuarios" };
+  227 |   const reales = Object.entries(base).flatMap(([f, b]) => [...fs.readFileSync(new URL(`../../../BACKEND/src/routes/${f}`, import.meta.url), "utf8").matchAll(/router\.(get|post|put|delete)\(\s*["']([^"']+)/g)].map((m) => `${m[1]} ${(b + m[2]).replace(/:[^/]+/g, "{}").replace(/\/$/, "")}`));
+  228 |   const falta = reales.filter((x) => !pub.has(x));
+  229 |   med(`${reales.length - falta.length} de ${reales.length} documentados; faltan: ${falta.join(", ") || "ninguno"}`, ...falta); expect(falta).toEqual([]);
+  230 | });
+  231 | 
+```

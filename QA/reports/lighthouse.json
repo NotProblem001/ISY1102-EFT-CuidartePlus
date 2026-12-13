@@ -1,0 +1,38 @@
+[
+  {
+    "pagina": "Acceso",
+    "url": "http://localhost:3334/login",
+    "rendimiento": 70,
+    "accesibilidad": 96,
+    "practicas": 100,
+    "fcp": 4534.62,
+    "lcp": 4534.62,
+    "tti": 4534.62,
+    "tbt": 0,
+    "cls": 0.006155215727469035,
+    "bytes": 823663,
+    "lcp_corridas": [
+      4484,
+      4535,
+      4600
+    ]
+  },
+  {
+    "pagina": "Inicio (médico)",
+    "url": "http://localhost:3334/home",
+    "rendimiento": 67,
+    "accesibilidad": 95,
+    "practicas": 100,
+    "fcp": 4672.709,
+    "lcp": 5621.268,
+    "tti": 5617.99,
+    "tbt": 0.06700000000000728,
+    "cls": 0.001509865019920408,
+    "bytes": 575540,
+    "lcp_corridas": [
+      5366,
+      5621,
+      5663
+    ]
+  }
+]

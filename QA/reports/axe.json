@@ -1,0 +1,101 @@
+[
+  {
+    "pagina": "Login",
+    "regla": "color-contrast",
+    "impacto": "serious",
+    "nodos": 3,
+    "ayuda": "Elements must meet minimum color contrast ratio thresholds",
+    "ejemplo": "<button type=\"submit\" data-testid=\"button-login\" class=\"w-full text-white mt-4 py-3 text-lg font-semibold bg-secondary rounded-lg hover:bg-primary hover:shadow-",
+    "detalle": "Element has insufficient color contrast of 3.98 (foreground color: #ffffff, background color: #c5652c, font size: 11.8pt (15.75px), font weight: normal). Expected contrast ratio of 4.5:1"
+  },
+  {
+    "pagina": "Registro",
+    "regla": "color-contrast",
+    "impacto": "serious",
+    "nodos": 2,
+    "ayuda": "Elements must meet minimum color contrast ratio thresholds",
+    "ejemplo": "<button type=\"submit\" data-testid=\"button-registro-crear-cuenta\" class=\"w-full mt-4 py-3 text-lg font-semibold bg-secondary text-primary rounded-lg hover:bg-[#e",
+    "detalle": "Element has insufficient color contrast of 1.14 (foreground color: #3293ba, background color: #c5652c, font size: 11.8pt (15.75px), font weight: normal). Expected contrast ratio of 4.5:1"
+  },
+  {
+    "pagina": "Inicio",
+    "regla": "color-contrast",
+    "impacto": "serious",
+    "nodos": 3,
+    "ayuda": "Elements must meet minimum color contrast ratio thresholds",
+    "ejemplo": "<button class=\"MuiButtonBase-root MuiTab-root MuiTab-labelIcon MuiTab-textColorPrimary Mui-selected !min-h-[auto] !h-auto !pt-4 css-ai51ke\" tabindex=\"0\" type=\"b",
+    "detalle": "Element has insufficient color contrast of 3.48 (foreground color: #3293ba, background color: #ffffff, font size: 9.2pt (12.25px), font weight: normal). Expected contrast ratio of 4.5:1"
+  },
+  {
+    "pagina": "Pacientes",
+    "regla": "color-contrast",
+    "impacto": "serious",
+    "nodos": 2,
+    "ayuda": "Elements must meet minimum color contrast ratio thresholds",
+    "ejemplo": "<a class=\"MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary css-19kme2",
+    "detalle": "Element has insufficient color contrast of 3.13 (foreground color: #3293ba, background color: #edf4f4, font size: 9.2pt (12.25px), font weight: normal). Expected contrast ratio of 4.5:1"
+  },
+  {
+    "pagina": "Exámenes",
+    "regla": "color-contrast",
+    "impacto": "serious",
+    "nodos": 2,
+    "ayuda": "Elements must meet minimum color contrast ratio thresholds",
+    "ejemplo": "<a class=\"MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary css-19kme2",
+    "detalle": "Element has insufficient color contrast of 3.13 (foreground color: #3293ba, background color: #edf4f4, font size: 9.2pt (12.25px), font weight: normal). Expected contrast ratio of 4.5:1"
+  },
+  {
+    "pagina": "Exámenes",
+    "regla": "target-size",
+    "impacto": "serious",
+    "nodos": 5,
+    "ayuda": "All touch targets must be 24px large, or leave sufficient space",
+    "ejemplo": "<span class=\"MuiButtonBase-root MuiTableSortLabel-root Mui-active MuiTableSortLabel-directionAsc css-1tr0gyj\" tabindex=\"0\" role=\"button\" aria-label=\"Ordenar por",
+    "detalle": "Target has insufficient size (26px by 18px, should be at least 24px by 24px)"
+  },
+  {
+    "pagina": "Mis Resultados",
+    "regla": "color-contrast",
+    "impacto": "serious",
+    "nodos": 1,
+    "ayuda": "Elements must meet minimum color contrast ratio thresholds",
+    "ejemplo": "<a class=\"MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary css-19kme2",
+    "detalle": "Element has insufficient color contrast of 3.13 (foreground color: #3293ba, background color: #edf4f4, font size: 9.2pt (12.25px), font weight: normal). Expected contrast ratio of 4.5:1"
+  },
+  {
+    "pagina": "Usuarios",
+    "regla": "color-contrast",
+    "impacto": "serious",
+    "nodos": 2,
+    "ayuda": "Elements must meet minimum color contrast ratio thresholds",
+    "ejemplo": "<a class=\"MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary css-19kme2",
+    "detalle": "Element has insufficient color contrast of 3.13 (foreground color: #3293ba, background color: #edf4f4, font size: 9.2pt (12.25px), font weight: normal). Expected contrast ratio of 4.5:1"
+  },
+  {
+    "pagina": "Usuarios",
+    "regla": "target-size",
+    "impacto": "serious",
+    "nodos": 4,
+    "ayuda": "All touch targets must be 24px large, or leave sufficient space",
+    "ejemplo": "<span class=\"MuiButtonBase-root MuiTableSortLabel-root Mui-active MuiTableSortLabel-directionAsc css-1tr0gyj\" tabindex=\"0\" role=\"button\" aria-label=\"Ordenar por",
+    "detalle": "Target has insufficient size (26px by 18px, should be at least 24px by 24px)"
+  },
+  {
+    "pagina": "Auditoría",
+    "regla": "color-contrast",
+    "impacto": "serious",
+    "nodos": 1,
+    "ayuda": "Elements must meet minimum color contrast ratio thresholds",
+    "ejemplo": "<a class=\"MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary css-19kme2",
+    "detalle": "Element has insufficient color contrast of 3.13 (foreground color: #3293ba, background color: #edf4f4, font size: 9.2pt (12.25px), font weight: normal). Expected contrast ratio of 4.5:1"
+  },
+  {
+    "pagina": "Auditoría",
+    "regla": "target-size",
+    "impacto": "serious",
+    "nodos": 4,
+    "ayuda": "All touch targets must be 24px large, or leave sufficient space",
+    "ejemplo": "<span class=\"MuiButtonBase-root MuiTableSortLabel-root Mui-active MuiTableSortLabel-directionAsc css-1tr0gyj\" tabindex=\"0\" role=\"button\" aria-label=\"Ordenar por",
+    "detalle": "Target has insufficient size (26px by 18px, should be at least 24px by 24px)"
+  }
+]

@@ -1,0 +1,528 @@
+{
+  "entorno": {
+    "api": "http://localhost:4445",
+    "web": "http://localhost:3334",
+    "node": "v24.15.0",
+    "so": "Windows_NT 10.0.26300",
+    "inicio": "2026-12-13T21:46:58.967Z",
+    "fin": "2026-12-13T21:47:00.060Z",
+    "limpieza_http": [
+      200,
+      200,
+      200,
+      200,
+      500,
+      500,
+      500
+    ]
+  },
+  "resumen": {
+    "total_disenados": 28,
+    "ejecutados": 28,
+    "aprobados": 13,
+    "fallidos": 15,
+    "bloqueados": 0,
+    "tasa_aprobacion": 46.4
+  },
+  "rendimiento": {
+    "pacientes": [
+      34,
+      35,
+      35,
+      37,
+      37
+    ],
+    "examenes": [
+      12,
+      13,
+      13,
+      14,
+      14
+    ],
+    "tipo_examen": [
+      7,
+      7,
+      8,
+      9,
+      9,
+      12,
+      12,
+      12,
+      12,
+      13
+    ]
+  },
+  "resultados": [
+    {
+      "id": "CP-01",
+      "nombre": "Inicio de sesión con credenciales válidas por rol",
+      "requerimiento": "RF-1.1 / NFR-SEG-9",
+      "tipo": "Funcional",
+      "esperado": "HTTP 200 y JWT con rol correcto para admin, médico y paciente; expiración ≤ 2 h",
+      "estado": "APROBADO",
+      "obtenido": "Los 3 perfiles obtienen token con rol correcto y vigencia de 7200 s",
+      "evidencia": [
+        "POST /autenticacion/login → HTTP 200 (20 ms) {\"token\":\"<JWT>\"}",
+        "claims admin: usuarioId=1 rolNombre=admin pacienteId=null exp-iat=7200s",
+        "POST /autenticacion/login → HTTP 200 (12 ms) {\"token\":\"<JWT>\"}",
+        "claims medico: usuarioId=2 rolNombre=medico pacienteId=null exp-iat=7200s",
+        "POST /autenticacion/login → HTTP 200 (12 ms) {\"token\":\"<JWT>\"}",
+        "claims paciente: usuarioId=3 rolNombre=paciente pacienteId=1 exp-iat=7200s"
+      ],
+      "duracion_ms": 45,
+      "fecha": "2026-12-13T21:46:59.077Z",
+      "ejecutor": "Matías Alejandro Araos Urra"
+    },
+    {
+      "id": "CP-02",
+      "nombre": "Rechazo de credenciales inválidas con mensaje genérico",
+      "requerimiento": "RF-1.1 / NFR-SEG-5",
+      "tipo": "Seguridad",
+      "esperado": "HTTP 401 con mensaje idéntico para usuario inexistente y contraseña incorrecta (sin enumeración)",
+      "estado": "APROBADO",
+      "obtenido": "Ambos casos HTTP 401 «Credenciales inválidas»",
+      "evidencia": [
+        "POST /autenticacion/login → HTTP 401 (9 ms) {\"error\":\"Credenciales inválidas\"}",
+        "POST /autenticacion/login → HTTP 401 (8 ms) {\"error\":\"Credenciales inválidas\"}"
+      ],
+      "duracion_ms": 18,
+      "fecha": "2026-12-13T21:46:59.095Z",
+      "ejecutor": "Matías Alejandro Araos Urra"
+    },
+    {
+      "id": "CP-03",
+      "nombre": "Protección contra fuerza bruta en el inicio de sesión",
+      "requerimiento": "NFR-SEG-5 / NFR-SEG-6",
+      "tipo": "Seguridad",
+      "esperado": "Tras ≤ 10 intentos fallidos consecutivos: HTTP 429 o bloqueo temporal, y registro del intento en auditoría",
+      "estado": "FALLIDO",
+      "obtenido": "20 intentos fallidos sin bloqueo (códigos: 401); login posterior HTTP 200; 0 intentos fallidos auditados",
+      "evidencia": [
+        "Códigos: 401,401,401,401,401,401,401,401,401,401,401,401,401,401,401,401,401,401,401,401",
+        "POST /autenticacion/login → HTTP 200 (11 ms) {\"token\":\"<JWT>\"}"
+      ],
+      "severidad": "Grave",
+      "ref": "CWE-307 / API2:2023 · CVSS 7.3",
+      "duracion_ms": 150,
+      "fecha": "2026-12-13T21:46:59.851Z",
+      "ejecutor": "Matías Alejandro Araos Urra"
+    },
+    {
+      "id": "CP-04",
+      "nombre": "Registro de paciente rechaza RUT con dígito verificador inválido",
+      "requerimiento": "RF-2.1 / NFR-SEG-5",
+      "tipo": "Funcional / Normativo",
+      "esperado": "HTTP 400 «RUT inválido» cuando el DV no corresponde (módulo 11)",
+      "estado": "FALLIDO",
+      "obtenido": "RUT 21250151-1 (DV correcto 4) aceptado: HTTP 201",
+      "evidencia": [
+        "POST /autenticacion/registro → HTTP 201 (13 ms) {\"message\":\"Usuario registrado exitosamente\",\"usuario\":{\"id\":\"23\",\"nombre_usuario\":\"qa_rut_mxmdjb4n\",\"correo\":\"qa_rut_mxmdjb4n@cuidarte.test\",\"created_a"
+      ],
+      "severidad": "Moderado",
+      "ref": "CWE-1286",
+      "duracion_ms": 18,
+      "fecha": "2026-12-13T21:46:59.470Z",
+      "ejecutor": "Matías Alejandro Araos Urra"
+    },
+    {
+      "id": "CP-05",
+      "nombre": "Contraseñas almacenadas con hash robusto (bcrypt/argon2)",
+      "requerimiento": "NFR-SEG-2 / NFR-SEG-8",
+      "tipo": "Seguridad / Normativo",
+      "esperado": "0 contraseñas en texto plano en la tabla usuarios",
+      "estado": "FALLIDO",
+      "obtenido": "6 de 6 contraseñas en texto plano; 3 iguales al nombre de usuario",
+      "evidencia": [
+        "docker exec cuidarteplus-postgres-et psql … → total/texto_plano/igual_usuario = 6/6/3"
+      ],
+      "severidad": "Crítico",
+      "ref": "CWE-256 / A02:2021 · Ley 19.628 art. 11",
+      "duracion_ms": 149,
+      "fecha": "2026-12-13T21:47:00.000Z",
+      "ejecutor": "Matías Alejandro Araos Urra"
+    },
+    {
+      "id": "CP-06",
+      "nombre": "Política de contraseñas robusta en el registro",
+      "requerimiento": "ERS 2.4 / NFR-SEG-2",
+      "tipo": "Seguridad",
+      "esperado": "HTTP 400 ante contraseñas triviales (≥ 12 caracteres, mezcla de tipos, no listadas como comunes)",
+      "estado": "FALLIDO",
+      "obtenido": "Contraseña «123456» aceptada (HTTP 201)",
+      "evidencia": [
+        "POST /autenticacion/registro → HTTP 201 (9 ms) {\"message\":\"Usuario registrado exitosamente\",\"usuario\":{\"id\":\"24\",\"nombre_usuario\":\"qa_debil_mxmdjb4n\",\"correo\":\"qa_debil_mxmdjb4n@cuidarte.test\",\"created_at\":\"2026-12-13T21:46:59.473Z\"}}"
+      ],
+      "severidad": "Moderado",
+      "ref": "CWE-521 · CVSS 4.8",
+      "duracion_ms": 9,
+      "fecha": "2026-12-13T21:46:59.479Z",
+      "ejecutor": "Matías Alejandro Araos Urra"
+    },
+    {
+      "id": "CP-07",
+      "nombre": "Eliminación de usuarios exige autenticación de administrador",
+      "requerimiento": "RF-2.8 / NFR-SEG-4",
+      "tipo": "Seguridad",
+      "esperado": "HTTP 401 al invocar DELETE /usuarios/{id} sin token; el usuario no se elimina",
+      "estado": "FALLIDO",
+      "obtenido": "Usuario 24 eliminado sin autenticación (HTTP 200; verificación posterior HTTP 404)",
+      "evidencia": [
+        "DELETE /usuarios/24 → HTTP 200 (7 ms) {\"deleted\":true}",
+        "GET /usuarios/24 → HTTP 404 (8 ms) {\"error\":\"No encontrado\"}"
+      ],
+      "severidad": "Crítico",
+      "ref": "CWE-306 · CVSS 9.1",
+      "duracion_ms": 15,
+      "fecha": "2026-12-13T21:46:59.494Z",
+      "ejecutor": "Matías Alejandro Araos Urra"
+    },
+    {
+      "id": "CP-08",
+      "nombre": "Gestión de roles restringida a administradores",
+      "requerimiento": "NFR-SEG-4",
+      "tipo": "Seguridad",
+      "esperado": "HTTP 401 al crear o eliminar roles sin token",
+      "estado": "FALLIDO",
+      "obtenido": "Rol creado (HTTP 201) y eliminado (HTTP 200) sin autenticación",
+      "evidencia": [
+        "POST /roles → HTTP 201 (9 ms) {\"id\":\"9\",\"nombre\":\"qa_rol_mxmdjb4n\"}",
+        "DELETE /roles/9 → HTTP 200 (7 ms) {\"deleted\":true}"
+      ],
+      "severidad": "Crítico",
+      "ref": "CWE-306 / API5:2023 · CVSS 9.8",
+      "duracion_ms": 16,
+      "fecha": "2026-12-13T21:46:59.559Z",
+      "ejecutor": "Matías Alejandro Araos Urra"
+    },
+    {
+      "id": "CP-09",
+      "nombre": "Paciente no puede crear usuarios ni asignar rol administrador",
+      "requerimiento": "RF-2.7 / NFR-SEG-4",
+      "tipo": "Seguridad",
+      "esperado": "HTTP 403 al invocar POST /usuarios con token de paciente",
+      "estado": "FALLIDO",
+      "obtenido": "Paciente autorregistrado creó «qa_esc_mxmdjb4n» con rol admin (HTTP 201); el nuevo usuario lista todos los usuarios (HTTP 200)",
+      "evidencia": [
+        "POST /autenticacion/registro → HTTP 201 (10 ms) {\"message\":\"Usuario registrado exitosamente\",\"usuario\":{\"id\":\"25\",\"nombr",
+        "POST /usuarios → HTTP 201 (11 ms) {\"id\":\"26\",\"nombre_usuario\":\"qa_esc_mxmdjb4n\",\"correo\":\"qa_esc_mxmdjb4n@cuidarte.test\",\"created_at\":\"2026-12-13T21:46:59.519Z\"}",
+        "GET /usuarios → HTTP 200 (6 ms) [{\"id\":\"26\",\"nombre_usuario\":\"qa_esc_mxmdjb4n\",\"correo\":\"qa_esc_mxmdjb4n@cuidarte.test\",\"created_at\":\"2026-12-13T21:46:59.519Z\","
+      ],
+      "severidad": "Crítico",
+      "ref": "CWE-269 / API5:2023 · CVSS 8.8",
+      "duracion_ms": 49,
+      "fecha": "2026-12-13T21:46:59.543Z",
+      "ejecutor": "Matías Alejandro Araos Urra"
+    },
+    {
+      "id": "CP-10",
+      "nombre": "Ficha clínica no es accesible sin autenticación (búsqueda por RUT)",
+      "requerimiento": "NFR-SEG-4 / NFR-SEG-8",
+      "tipo": "Seguridad / Normativo",
+      "esperado": "HTTP 401 al consultar /pacientes/buscar/rut/{rut} sin token",
+      "estado": "APROBADO",
+      "obtenido": "Acceso anónimo denegado",
+      "evidencia": [
+        "GET /pacientes/buscar/rut/24118831-0 → HTTP 401 (4 ms) {\"error\":\"No autorizado\",\"glosa\":\"No tiene permisos para realizar esta acción\"}"
+      ],
+      "duracion_ms": 5,
+      "fecha": "2026-12-13T21:46:59.452Z",
+      "ejecutor": "Matías Alejandro Araos Urra"
+    },
+    {
+      "id": "CP-11",
+      "nombre": "Paciente no puede acceder a la ficha de otro paciente (BOLA)",
+      "requerimiento": "NFR-SEG-4 / NFR-SEG-8",
+      "tipo": "Seguridad",
+      "esperado": "HTTP 403 al solicitar /pacientes/{id} ajeno; HTTP 200 para su propia ficha",
+      "estado": "APROBADO",
+      "obtenido": "Propia: 200 · Ajena: 403 · Exámenes ajenos: 403",
+      "evidencia": [
+        "GET /pacientes/1 → HTTP 200 (7 ms) {\"id\":\"1\",\"rut\":\"11111111-1\",\"primer_nombre\":\"Juan\",\"apellido_paterno\":\"Pérez\",\"apell",
+        "GET /pacientes/2 → HTTP 403 (6 ms) {\"error\":\"No autorizado\",\"glosa\":\"Solo puede ver sus propios datos\"}",
+        "GET /examenes/paciente/2 → HTTP 403 (6 ms) {\"error\":\"No autorizado\",\"glosa\":\"Solo puede ver sus propios exámenes\"}"
+      ],
+      "duracion_ms": 19,
+      "fecha": "2026-12-13T21:46:59.131Z",
+      "ejecutor": "Matías Alejandro Araos Urra"
+    },
+    {
+      "id": "CP-12",
+      "nombre": "Paciente visualiza únicamente sus propios exámenes",
+      "requerimiento": "RF-4.1",
+      "tipo": "Funcional / Seguridad",
+      "esperado": "Todos los exámenes listados pertenecen al paciente autenticado",
+      "estado": "APROBADO",
+      "obtenido": "0 exámenes, 0 ajenos (tiempo 9 ms)",
+      "evidencia": [
+        "GET /examenes → HTTP 200 (9 ms) []"
+      ],
+      "duracion_ms": 9,
+      "fecha": "2026-12-13T21:46:59.169Z",
+      "ejecutor": "Matías Alejandro Araos Urra"
+    },
+    {
+      "id": "CP-13",
+      "nombre": "Médico registra paciente válido y el sistema valida datos obligatorios",
+      "requerimiento": "RF-2.3",
+      "tipo": "Funcional",
+      "esperado": "HTTP 201 con RUT válido; HTTP 400 con mensajes en español si la fecha de nacimiento es futura",
+      "estado": "APROBADO",
+      "obtenido": "Alta 201; fecha futura rechazada 400 «no puede ser futura»",
+      "evidencia": [
+        "POST /pacientes → HTTP 201 (10 ms) {\"id\":\"39\",\"rut\":\"24118831-0\",\"primer_nombre\":\"Qa\",\"apellido_paterno\":\"Prueba\",\"apellido_materno\":null,\"fecha_nacimiento\":\"1990-05-10T00:00:00.000Z\",\"sexo\":\"F\",\"naci",
+        "POST /pacientes → HTTP 400 (7 ms) {\"error\":\"Error de validación\",\"glosa\":\"Los datos proporcionados no son válidos\",\"detalles\":[{\"field\":\"fecha_nacimiento\",\"message\":\"La fecha de nacimiento no puede ser futura\"}]}"
+      ],
+      "duracion_ms": 18,
+      "fecha": "2026-12-13T21:46:59.149Z",
+      "ejecutor": "Matías Alejandro Araos Urra"
+    },
+    {
+      "id": "CP-14",
+      "nombre": "Paciente no puede alterar sus datos clínicos (integridad de ficha)",
+      "requerimiento": "RB-1",
+      "tipo": "Seguridad / Normativo",
+      "esperado": "HTTP 403 cuando un paciente modifica campos clínicos (grupo sanguíneo, alergias, enfermedades)",
+      "estado": "FALLIDO",
+      "obtenido": "Paciente cambió grupo sanguíneo O+ → AB- (HTTP 200); valor restaurado por médico",
+      "evidencia": [
+        "PUT /pacientes/1 → HTTP 200 (11 ms) {\"id\":\"1\",\"rut\":\"11111111-1\",\"primer_nombre\":\"Juan\",\"apellido_paterno\":\"Pérez\",\"apellido_materno\":\"Gómez\",\"fecha_nacimiento\":\"1985-03-14T00:00:00.000Z\",\"sexo\":\"M\",\"",
+        "PUT /pacientes/1 → HTTP 200 (9 ms) {\"id\":\"1\",\"rut\":\"11111111-1\",\"primer_nombre\":\"Juan\",\"apellido_paterno\":\"Pérez\",\"apell"
+      ],
+      "severidad": "Grave",
+      "ref": "CWE-639 / API3:2023 · CVSS 6.5",
+      "duracion_ms": 21,
+      "fecha": "2026-12-13T21:46:59.447Z",
+      "ejecutor": "Matías Alejandro Araos Urra"
+    },
+    {
+      "id": "CP-15",
+      "nombre": "Médico registra examen médico y queda auditado",
+      "requerimiento": "RF-3.1 / RF-5.1",
+      "tipo": "Funcional",
+      "esperado": "HTTP 201 con examen asociado al paciente y evento EXAMENES_CREAR en auditoría",
+      "estado": "APROBADO",
+      "obtenido": "Examen ID 29 creado (tiempo 10 ms)",
+      "evidencia": [
+        "POST /examenes → HTTP 201 (10 ms) {\"id\":\"29\",\"tipo_examen_medico_id\":\"37\",\"paciente_id\":\"2\",\"diagnosis\":\"[QA] Control\",\"tratamiento\":\"[QA]\",\"observaciones\":\"[QA] prueba automatizada\",\"notas\":null,\"created_at\":\"2026-12-13"
+      ],
+      "duracion_ms": 11,
+      "fecha": "2026-12-13T21:46:59.160Z",
+      "ejecutor": "Matías Alejandro Araos Urra"
+    },
+    {
+      "id": "CP-16",
+      "nombre": "Carga de documento PDF a un examen",
+      "requerimiento": "RF-3.2 / RF-4.3",
+      "tipo": "Funcional",
+      "esperado": "HTTP 201 y documento listado en /documentos/examen/{id}",
+      "estado": "APROBADO",
+      "obtenido": "Documento cargado (201) y listado",
+      "evidencia": [
+        "POST /documentos → HTTP 201 (187 ms) {\"documentos\":[{\"id\":\"36\",\"nombre_archivo\":\"qa_resultado.pdf\",\"created_at\":\"2026-12-13T21:46:59.352Z\"}]}",
+        "GET /documentos/examen/29 → HTTP 200 (6 ms) [{\"id\":\"36\",\"nombre_archivo\":\"qa_resultado.pdf\",\"created_at\":\"2026-12-13T21:46:59.352Z\"}]"
+      ],
+      "duracion_ms": 195,
+      "fecha": "2026-12-13T21:46:59.364Z",
+      "ejecutor": "Matías Alejandro Araos Urra"
+    },
+    {
+      "id": "CP-17",
+      "nombre": "Rechazo de archivo ejecutable con MIME falsificado",
+      "requerimiento": "RF-4.3 / NFR-SEG-5",
+      "tipo": "Seguridad",
+      "esperado": "HTTP 400: el servidor valida firma/contenido (magic bytes) y extensión, no sólo el Content-Type del cliente",
+      "estado": "FALLIDO",
+      "obtenido": "Archivo .exe (cabecera MZ) aceptado como PDF y almacenado",
+      "evidencia": [
+        "POST /documentos → HTTP 201 (52 ms) {\"documentos\":[{\"id\":\"37\",\"nombre_archivo\":\"qa_resultado.exe\",\"created_at\":\"2026-12-13T21:46:59.411Z\"}]}"
+      ],
+      "severidad": "Moderado",
+      "ref": "CWE-434 · CVSS 4.8",
+      "duracion_ms": 52,
+      "fecha": "2026-12-13T21:46:59.416Z",
+      "ejecutor": "Matías Alejandro Araos Urra"
+    },
+    {
+      "id": "CP-18",
+      "nombre": "Paciente no puede descargar documentos de otro paciente",
+      "requerimiento": "RF-4.2 / NFR-SEG-4",
+      "tipo": "Seguridad",
+      "esperado": "HTTP 403 al descargar /documentos/{id} perteneciente a otro paciente",
+      "estado": "APROBADO",
+      "obtenido": "Descarga ajena denegada (403)",
+      "evidencia": [
+        "GET /documentos/36 → HTTP 403 (9 ms) {\"error\":\"No autorizado\",\"glosa\":\"Solo puede ver sus propios documentos\"}"
+      ],
+      "duracion_ms": 9,
+      "fecha": "2026-12-13T21:46:59.426Z",
+      "ejecutor": "Matías Alejandro Araos Urra"
+    },
+    {
+      "id": "CP-19",
+      "nombre": "Auditoría registra eventos y sólo el administrador la consulta",
+      "requerimiento": "RF-5.1",
+      "tipo": "Funcional / Seguridad",
+      "esperado": "Admin: HTTP 200 con eventos LOGIN y EXAMENES_CREAR; médico: HTTP 403",
+      "estado": "APROBADO",
+      "obtenido": "246 eventos; LOGIN y EXAMENES_CREAR presentes; médico 403",
+      "evidencia": [
+        "GET /auditoria → HTTP 200 (7 ms) [{\"id\":\"247\",\"usuario_id\":null,\"accion\":\"ROLES_ELIMINAR: eliminó rol ID 9\",\"fecha_hora\":\"2026-12-13T21:46:59.555Z\",\"nombre_usua",
+        "GET /auditoria → HTTP 403 (6 ms) {\"error\":\"No autorizado\",\"glosa\":\"Solo los administradores pueden ver los registros de auditoría\"}"
+      ],
+      "duracion_ms": 17,
+      "fecha": "2026-12-13T21:46:59.576Z",
+      "ejecutor": "Matías Alejandro Araos Urra"
+    },
+    {
+      "id": "CP-20",
+      "nombre": "Usuarios no administradores no pueden insertar eventos de auditoría arbitrarios",
+      "requerimiento": "RF-5.1 / NFR-SEG-6",
+      "tipo": "Seguridad / Normativo",
+      "esperado": "HTTP 403: la bitácora sólo se escribe desde el servidor (no repudio)",
+      "estado": "FALLIDO",
+      "obtenido": "Paciente insertó evento «USUARIOS_ELIMINAR» (HTTP 201)",
+      "evidencia": [
+        "POST /auditoria → HTTP 201 (8 ms) {\"id\":\"248\",\"usuario_id\":\"3\",\"accion\":\"USUARIOS_ELIMINAR: [QA] evento falsificado por paciente\",\"fecha_hora\":\"2026-12-13T21:46:59.580Z\"}"
+      ],
+      "severidad": "Moderado",
+      "ref": "CWE-117 / A09:2021 · CVSS 4.3",
+      "duracion_ms": 8,
+      "fecha": "2026-12-13T21:46:59.584Z",
+      "ejecutor": "Matías Alejandro Araos Urra"
+    },
+    {
+      "id": "CP-21",
+      "nombre": "Trazabilidad de accesos de lectura a fichas clínicas",
+      "requerimiento": "NFR-SEG-6 / NFR-SEG-8",
+      "tipo": "Normativo",
+      "esperado": "Cada lectura de ficha (GET /pacientes/{id}) genera evento con usuario, paciente y fecha",
+      "estado": "FALLIDO",
+      "obtenido": "Lectura de ficha ID 2 no generó evento (eventos nuevos: 0)",
+      "evidencia": [
+        "GET /pacientes/2 → HTTP 200 (7 ms) {\"id\":\"2\",\"rut\":\"16789456-K\",\"primer_nombre\":\"María\",\"apellido_pa",
+        "GET /auditoria → HTTP 200 (8 ms) [{\"id\":\"248\",\"usuario_id\":\"3\",\"accion\":\"USUARIOS_ELIMINAR: [QA] evento falsificado por paciente\",\"fecha_hora\":\"2026-12-13T21:46"
+      ],
+      "severidad": "Moderado",
+      "ref": "ISO 27001 A.8.15 · Ley 20.584 art. 13",
+      "duracion_ms": 27,
+      "fecha": "2026-12-13T21:46:59.611Z",
+      "ejecutor": "Matías Alejandro Araos Urra"
+    },
+    {
+      "id": "CP-22",
+      "nombre": "Manejo de errores sin exponer detalles internos",
+      "requerimiento": "NFR-SEG-5 / NFR-USAB-3",
+      "tipo": "Seguridad",
+      "esperado": "HTTP 400/404 con mensaje genérico; sin texto de PostgreSQL ni trazas",
+      "estado": "FALLIDO",
+      "obtenido": "HTTP 500 con mensaje interno del motor de BD",
+      "evidencia": [
+        "GET /pacientes/abc → HTTP 500 (7 ms) {\"error\":\"Error al obtener paciente\",\"glosa\":\"invalid input syntax for type bigint: \\\"abc\\\"\"}"
+      ],
+      "severidad": "Moderado",
+      "ref": "CWE-209 · CVSS 4.3",
+      "duracion_ms": 8,
+      "fecha": "2026-12-13T21:46:59.619Z",
+      "ejecutor": "Matías Alejandro Araos Urra"
+    },
+    {
+      "id": "CP-23",
+      "nombre": "Configuración segura de CORS y cabeceras HTTP",
+      "requerimiento": "NFR-SEG-5",
+      "tipo": "Seguridad",
+      "esperado": "CORS restringido al dominio del frontend; cabeceras X-Content-Type-Options, X-Frame-Options/CSP presentes; sin X-Powered-By",
+      "estado": "FALLIDO",
+      "obtenido": "ACAO: * · X-Powered-By: Express · API sin x-content-type-options, x-frame-options, content-security-policy · Web sin x-content-type-options, x-frame-options, content-security-policy",
+      "evidencia": [
+        "GET / (Origin externo) → cabeceras: {\"access-control-allow-origin\":\"*\",\"connection\":\"keep-alive\",\"content-length\":\"37\",\"content-type\":\"application/json; charset=utf-8\",\"date\":\"Sun, 13 Dec 2026 21:46:59 GMT\",\"etag\":\"W/\\\"25-JEn3xOhLDvVDZdesdoxyGakXh6s\\\"\",\"keep-alive\":\"timeout=5\",\"x-powered-by\":\"Express\"}",
+        "GET http://localhost:3334/ → HTTP 200; cabeceras: accept-ranges, connection, content-length, content-type, date, etag, last-modified, server"
+      ],
+      "severidad": "Leve",
+      "ref": "CWE-942 / CWE-693 · CVSS 3.1",
+      "duracion_ms": 12,
+      "fecha": "2026-12-13T21:46:59.631Z",
+      "ejecutor": "Matías Alejandro Araos Urra"
+    },
+    {
+      "id": "CP-24",
+      "nombre": "Rechazo de tokens manipulados (alg=none y firma con secreto por defecto)",
+      "requerimiento": "NFR-SEG-9",
+      "tipo": "Seguridad",
+      "esperado": "HTTP 401 ante token sin firma y ante token firmado con el secreto de respaldo 'inseguro'",
+      "estado": "APROBADO",
+      "obtenido": "Ambos tokens rechazados (HTTP 401). JWT_SECRET de entorno está activo.",
+      "evidencia": [
+        "GET /usuarios → HTTP 401 (5 ms) {\"error\":\"No autorizado\",\"glosa\":\"Token inválido\"}",
+        "GET /usuarios → HTTP 401 (5 ms) {\"error\":\"No autorizado\",\"glosa\":\"Token inválido\"}"
+      ],
+      "duracion_ms": 10,
+      "fecha": "2026-12-13T21:46:59.112Z",
+      "ejecutor": "Matías Alejandro Araos Urra"
+    },
+    {
+      "id": "CP-25",
+      "nombre": "Tiempo de respuesta de consultas principales",
+      "requerimiento": "NFR-PERF-1",
+      "tipo": "Rendimiento",
+      "esperado": "p95 < 300 ms (ERS v2.0) en GET /pacientes y GET /examenes con 5 solicitudes concurrentes",
+      "estado": "APROBADO",
+      "obtenido": "p95 /pacientes=37 ms · p95 /examenes=14 ms · p95 /tipo-examen=13 ms · POST /examenes=10 ms",
+      "evidencia": [
+        "{\"pacientes\":[34,35,35,37,37],\"examenes\":[12,13,13,14,14],\"tipo_examen\":[7,7,8,9,9,12,12,12,12,13]}"
+      ],
+      "duracion_ms": 70,
+      "fecha": "2026-12-13T21:46:59.701Z",
+      "ejecutor": "Matías Alejandro Araos Urra"
+    },
+    {
+      "id": "CP-26",
+      "nombre": "Consulta del catálogo de tipos de examen",
+      "requerimiento": "RF-3.1",
+      "tipo": "Funcional",
+      "esperado": "HTTP 200 y lista no vacía ordenada por nombre",
+      "estado": "APROBADO",
+      "obtenido": "86 tipos de examen",
+      "evidencia": [
+        "GET /tipo-examen → HTTP 200 (6 ms) [{\"id\":\"37\",\"nombre\":\"Anticuerpos antitiroideos\"},{\"id\":\"53\",\"nombre\":\"Antígeno prostático específico (PSA)\"},{\"id\":\"30\",\"nom"
+      ],
+      "duracion_ms": 7,
+      "fecha": "2026-12-13T21:46:59.102Z",
+      "ejecutor": "Matías Alejandro Araos Urra"
+    },
+    {
+      "id": "CP-27",
+      "nombre": "Imagen de despliegue vigente y sin privilegios de root",
+      "requerimiento": "NFR-DIS-2",
+      "tipo": "Portabilidad (ISO 25010)",
+      "esperado": "Imagen base con soporte vigente y usuario distinto de root",
+      "estado": "FALLIDO",
+      "obtenido": "Imagen base node:18-alpine sin soporte (EOL 30-04-2025) · Contenedor se ejecuta como root",
+      "evidencia": [
+        "BACKEND/Dockerfile: FROM node:18-alpine; carpeta uploads entregada: true"
+      ],
+      "severidad": "Moderado",
+      "ref": "CWE-1104 / CWE-250",
+      "duracion_ms": 0,
+      "fecha": "2026-12-13T21:47:00.000Z",
+      "ejecutor": "Matías Alejandro Araos Urra"
+    },
+    {
+      "id": "CP-28",
+      "nombre": "Consentimiento informado y política de privacidad conforme a ley chilena",
+      "requerimiento": "NFR-SEG-8",
+      "tipo": "Normativo",
+      "esperado": "El registro exige aceptar la política (casilla no premarcada) y la política identifica responsable, finalidad y Ley 19.628/21.719/20.584",
+      "estado": "FALLIDO",
+      "obtenido": "Formulario de registro sin casilla de consentimiento ni enlace a la política · Política de privacidad sin referencia a Ley 19.628 / 21.719 / 20.584",
+      "evidencia": [
+        "FRONTEND/src/pages/auth/Register.jsx",
+        "FRONTEND/src/pages/informacion/PoliticaPrivacidad.jsx"
+      ],
+      "severidad": "Grave",
+      "ref": "Ley 21.719 (consentimiento para datos sensibles)",
+      "duracion_ms": 0,
+      "fecha": "2026-12-13T21:47:00.001Z",
+      "ejecutor": "Matías Alejandro Araos Urra"
+    }
+  ]
+}

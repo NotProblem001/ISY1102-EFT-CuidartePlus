@@ -1,0 +1,63 @@
+
+Cuidarte+ · Suite QA · API=http://localhost:4445 · WEB=http://localhost:3334 · 13-12-2026, 6:46:58 p. m.
+
+✔ CP-01 APROBADO  Inicio de sesión con credenciales válidas por rol
+    → Los 3 perfiles obtienen token con rol correcto y vigencia de 7200 s
+✔ CP-02 APROBADO  Rechazo de credenciales inválidas con mensaje genérico
+    → Ambos casos HTTP 401 «Credenciales inválidas»
+✔ CP-26 APROBADO  Consulta del catálogo de tipos de examen
+    → 86 tipos de examen
+✔ CP-24 APROBADO  Rechazo de tokens manipulados (alg=none y firma con secreto por defecto)
+    → Ambos tokens rechazados (HTTP 401). JWT_SECRET de entorno está activo.
+✔ CP-11 APROBADO  Paciente no puede acceder a la ficha de otro paciente (BOLA)
+    → Propia: 200 · Ajena: 403 · Exámenes ajenos: 403
+✔ CP-13 APROBADO  Médico registra paciente válido y el sistema valida datos obligatorios
+    → Alta 201; fecha futura rechazada 400 «no puede ser futura»
+✔ CP-15 APROBADO  Médico registra examen médico y queda auditado
+    → Examen ID 29 creado (tiempo 10 ms)
+✔ CP-12 APROBADO  Paciente visualiza únicamente sus propios exámenes
+    → 0 exámenes, 0 ajenos (tiempo 9 ms)
+✔ CP-16 APROBADO  Carga de documento PDF a un examen
+    → Documento cargado (201) y listado
+✘ CP-17 FALLIDO   Rechazo de archivo ejecutable con MIME falsificado
+    → Archivo .exe (cabecera MZ) aceptado como PDF y almacenado
+✔ CP-18 APROBADO  Paciente no puede descargar documentos de otro paciente
+    → Descarga ajena denegada (403)
+✘ CP-14 FALLIDO   Paciente no puede alterar sus datos clínicos (integridad de ficha)
+    → Paciente cambió grupo sanguíneo O+ → AB- (HTTP 200); valor restaurado por médico
+✔ CP-10 APROBADO  Ficha clínica no es accesible sin autenticación (búsqueda por RUT)
+    → Acceso anónimo denegado
+✘ CP-04 FALLIDO   Registro de paciente rechaza RUT con dígito verificador inválido
+    → RUT 21250151-1 (DV correcto 4) aceptado: HTTP 201
+✘ CP-06 FALLIDO   Política de contraseñas robusta en el registro
+    → Contraseña «123456» aceptada (HTTP 201)
+✘ CP-07 FALLIDO   Eliminación de usuarios exige autenticación de administrador
+    → Usuario 24 eliminado sin autenticación (HTTP 200; verificación posterior HTTP 404)
+✘ CP-09 FALLIDO   Paciente no puede crear usuarios ni asignar rol administrador
+    → Paciente autorregistrado creó «qa_esc_mxmdjb4n» con rol admin (HTTP 201); el nuevo usuario lista todos los usuarios (HTTP 200)
+✘ CP-08 FALLIDO   Gestión de roles restringida a administradores
+    → Rol creado (HTTP 201) y eliminado (HTTP 200) sin autenticación
+✔ CP-19 APROBADO  Auditoría registra eventos y sólo el administrador la consulta
+    → 246 eventos; LOGIN y EXAMENES_CREAR presentes; médico 403
+✘ CP-20 FALLIDO   Usuarios no administradores no pueden insertar eventos de auditoría arbitrarios
+    → Paciente insertó evento «USUARIOS_ELIMINAR» (HTTP 201)
+✘ CP-21 FALLIDO   Trazabilidad de accesos de lectura a fichas clínicas
+    → Lectura de ficha ID 2 no generó evento (eventos nuevos: 0)
+✘ CP-22 FALLIDO   Manejo de errores sin exponer detalles internos
+    → HTTP 500 con mensaje interno del motor de BD
+✘ CP-23 FALLIDO   Configuración segura de CORS y cabeceras HTTP
+    → ACAO: * · X-Powered-By: Express · API sin x-content-type-options, x-frame-options, content-security-policy · Web sin x-content-type-options, x-frame-options, content-security-policy
+✔ CP-25 APROBADO  Tiempo de respuesta de consultas principales
+    → p95 /pacientes=37 ms · p95 /examenes=14 ms · p95 /tipo-examen=13 ms · POST /examenes=10 ms
+✘ CP-03 FALLIDO   Protección contra fuerza bruta en el inicio de sesión
+    → 20 intentos fallidos sin bloqueo (códigos: 401); login posterior HTTP 200; 0 intentos fallidos auditados
+✘ CP-05 FALLIDO   Contraseñas almacenadas con hash robusto (bcrypt/argon2)
+    → 6 de 6 contraseñas en texto plano; 3 iguales al nombre de usuario
+✘ CP-27 FALLIDO   Imagen de despliegue vigente y sin privilegios de root
+    → Imagen base node:18-alpine sin soporte (EOL 30-04-2025) · Contenedor se ejecuta como root
+✘ CP-28 FALLIDO   Consentimiento informado y política de privacidad conforme a ley chilena
+    → Formulario de registro sin casilla de consentimiento ni enlace a la política · Política de privacidad sin referencia a Ley 19.628 / 21.719 / 20.584
+
+Resumen: {"total_disenados":28,"ejecutados":28,"aprobados":13,"fallidos":15,"bloqueados":0,"tasa_aprobacion":46.4}
+Reportes: QA/reports/regresion.{json,md}
+

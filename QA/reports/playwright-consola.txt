@@ -1,0 +1,875 @@
+
+Running 47 tests using 1 worker
+
+  x   1 [principal] › tests\base.mjs:71:3 › CP-71 Accesibilidad automática WCAG 2.2 AA (12.3s)
+  x   2 [principal] › tests\base.mjs:71:3 › CP-72 Tamaño de letra e idioma de la página (5.8s)
+  x   3 [principal] › tests\base.mjs:71:3 › CP-73 Diseño adaptable en móvil 360 × 800 (8.4s)
+  ok  4 [principal] › tests\base.mjs:71:3 › CP-74 Diseño adaptable en tableta 768 × 1024 (8.5s)
+
+  x   5 [principal] › tests\base.mjs:71:3 › CP-29 Cierre de sesión revoca el token (105ms)
+
+  x   6 [principal] › tests\base.mjs:71:3 › CP-30 Renovación de sesión con refresh token (118ms)
+
+  x   7 [principal] › tests\base.mjs:71:3 › CP-31 Política de contraseñas en valores límite (167ms)
+  ok  8 [principal] › tests\base.mjs:71:3 › CP-32 Registro rechaza usuario y correo duplicados (111ms)
+
+  x   9 [principal] › tests\base.mjs:71:3 › CP-33 El autorregistro no inventa datos personales (181ms)
+
+  x  10 [principal] › tests\base.mjs:71:3 › CP-34 Registrarse con el RUT de un paciente existente no entrega su ficha (150ms)
+
+  x  11 [principal] › tests\base.mjs:71:3 › CP-35 Matriz de control de acceso por rol en el backend (857ms)
+
+  x  12 [principal] › tests\base.mjs:71:3 › CP-36 Un médico no puede elevarse a administrador (166ms)
+  ok 13 [principal] › tests\base.mjs:71:3 › CP-37 Administrador lista usuarios sin exponer contraseñas (99ms)
+
+  ok 14 [principal] › tests\base.mjs:71:3 › CP-38 Administrador edita un usuario y cambia su rol (171ms)
+
+  x  15 [principal] › tests\base.mjs:71:3 › CP-39 Administrador elimina un usuario y queda auditado (281ms)
+
+  ok 16 [principal] › tests\base.mjs:71:3 › CP-40 Médico edita la ficha de un paciente (292ms)
+  ok 17 [principal] › tests\base.mjs:71:3 › CP-41 Alta de paciente rechaza RUT duplicado (77ms)
+
+  ok 18 [principal] › tests\base.mjs:71:3 › CP-42 Médico edita un examen registrado (181ms)
+
+  x  19 [principal] › tests\base.mjs:71:3 › CP-43 Médico elimina un examen y un documento (279ms)
+
+  x  20 [principal] › tests\base.mjs:71:3 › CP-44 La eliminación de un examen es lógica (401ms)
+  ok 21 [principal] › tests\base.mjs:71:3 › CP-45 Administrador opera sobre exámenes (acceso completo) (126ms)
+  ok 22 [principal] › tests\base.mjs:71:3 › CP-46 Paciente lista sus exámenes con sus documentos (265ms)
+
+  x  23 [principal] › tests\base.mjs:71:3 › CP-47 Paciente abre el detalle de su propio examen (114ms)
+  ok 24 [principal] › tests\base.mjs:71:3 › CP-48 Paciente descarga su documento íntegro y en menos de 10 s (428ms)
+
+  x  25 [principal] › tests\base.mjs:71:3 › CP-49 Carga múltiple: 3, 10 y 11 archivos (384ms)
+
+  x  26 [principal] › tests\base.mjs:71:3 › CP-50 Formatos de documento admitidos (1.0s)
+
+  x  27 [principal] › tests\base.mjs:71:3 › CP-51 Límite de 10 MB por archivo (206ms)
+
+  x  28 [principal] › tests\base.mjs:71:3 › CP-52 Subida y descarga de documentos quedan auditadas (595ms)
+
+  x  29 [principal] › tests\base.mjs:71:3 › CP-53 Documentos en almacenamiento interno referenciados desde la BD (215ms)
+
+  x  30 [principal] › tests\base.mjs:71:3 › CP-54 Datos sensibles cifrados en reposo (494ms)
+
+  ok 31 [principal] › tests\base.mjs:71:3 › CP-55 Inyección SQL en login, búsqueda y parámetros (224ms)
+
+  x  32 [principal] › tests\base.mjs:71:3 › CP-56 Cifrado TLS en frontend y API (105ms)
+
+  x  33 [principal] › tests\base.mjs:71:3 › CP-57 La especificación OpenAPI cubre los endpoints reales (135ms)
+  ok 34 [principal] › tests\base.mjs:71:3 › CP-58 Menú e inicio diferenciados por rol (2.9s)
+  ok 35 [principal] › tests\base.mjs:71:3 › CP-59 Registro desde la interfaz y acceso como paciente (942ms)
+  ok 36 [principal] › tests\base.mjs:71:3 › CP-60 Médico busca por RUT y accede a los exámenes del paciente (1.2s)
+  ok 37 [principal] › tests\base.mjs:71:3 › CP-61 Búsqueda de un paciente no registrado (691ms)
+
+  ok 38 [principal] › tests\base.mjs:71:3 › CP-62 Médico registra un examen con 3 documentos (2.1s)
+  ok 39 [principal] › tests\base.mjs:71:3 › CP-63 Paciente revisa y descarga sus resultados (1.5s)
+
+  x  40 [principal] › tests\base.mjs:71:3 › CP-64 Paciente abre el detalle de un examen desde «Exámenes Médicos» (1.5s)
+
+  x  41 [principal] › tests\base.mjs:71:3 › CP-65 Las rutas administrativas se bloquean para el paciente (2.8s)
+
+  ok 42 [principal] › tests\base.mjs:71:3 › CP-66 La eliminación de un examen pide confirmación (1.3s)
+  ok 43 [principal] › tests\base.mjs:71:3 › CP-67 Administrador consulta la auditoría en la interfaz (644ms)
+  ok 44 [principal] › tests\base.mjs:71:3 › CP-68 Neutralización de XSS almacenado (597ms)
+
+  x  45 [principal] › tests\base.mjs:71:3 › CP-69 La pantalla de acceso no publica credenciales (2.1s)
+  ok 46 [principal] › tests\base.mjs:71:3 › CP-70 Inicio de sesión y búsqueda usando solo el teclado (1.4s)
+
+  x  47 [principal] › tests\base.mjs:71:3 › CP-80 La ficha muestra la fecha de nacimiento registrada (679ms)
+
+
+  1) [principal] › tests\base.mjs:71:3 › CP-71 Accesibilidad automática WCAG 2.2 AA ────────────────
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  -   1
+    + Received  + 101
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "ayuda": "Elements must meet minimum color contrast ratio thresholds",
+    +     "detalle": "Element has insufficient color contrast of 3.98 (foreground color: #ffffff, background color: #c5652c, font size: 11.8pt (15.75px), font weight: normal). Expected contrast ratio of 4.5:1",
+    +     "ejemplo": "<button type=\"submit\" data-testid=\"button-login\" class=\"w-full text-white mt-4 py-3 text-lg font-semibold bg-secondary rounded-lg hover:bg-primary hover:shadow-",
+    +     "impacto": "serious",
+    +     "nodos": 3,
+    +     "pagina": "Login",
+    +     "regla": "color-contrast",
+    +   },
+    +   Object {
+    +     "ayuda": "Elements must meet minimum color contrast ratio thresholds",
+    +     "detalle": "Element has insufficient color contrast of 1.14 (foreground color: #3293ba, background color: #c5652c, font size: 11.8pt (15.75px), font weight: normal). Expected contrast ratio of 4.5:1",
+    +     "ejemplo": "<button type=\"submit\" data-testid=\"button-registro-crear-cuenta\" class=\"w-full mt-4 py-3 text-lg font-semibold bg-secondary text-primary rounded-lg hover:bg-[#e",
+    +     "impacto": "serious",
+    +     "nodos": 2,
+    +     "pagina": "Registro",
+    +     "regla": "color-contrast",
+    +   },
+    +   Object {
+    +     "ayuda": "Elements must meet minimum color contrast ratio thresholds",
+    +     "detalle": "Element has insufficient color contrast of 3.48 (foreground color: #3293ba, background color: #ffffff, font size: 9.2pt (12.25px), font weight: normal). Expected contrast ratio of 4.5:1",
+    +     "ejemplo": "<button class=\"MuiButtonBase-root MuiTab-root MuiTab-labelIcon MuiTab-textColorPrimary Mui-selected !min-h-[auto] !h-auto !pt-4 css-ai51ke\" tabindex=\"0\" type=\"b",
+    +     "impacto": "serious",
+    +     "nodos": 3,
+    +     "pagina": "Inicio",
+    +     "regla": "color-contrast",
+    +   },
+    +   Object {
+    +     "ayuda": "Elements must meet minimum color contrast ratio thresholds",
+    +     "detalle": "Element has insufficient color contrast of 3.13 (foreground color: #3293ba, background color: #edf4f4, font size: 9.2pt (12.25px), font weight: normal). Expected contrast ratio of 4.5:1",
+    +     "ejemplo": "<a class=\"MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary css-19kme2",
+    +     "impacto": "serious",
+    +     "nodos": 2,
+    +     "pagina": "Pacientes",
+    +     "regla": "color-contrast",
+    +   },
+    +   Object {
+    +     "ayuda": "Elements must meet minimum color contrast ratio thresholds",
+    +     "detalle": "Element has insufficient color contrast of 3.13 (foreground color: #3293ba, background color: #edf4f4, font size: 9.2pt (12.25px), font weight: normal). Expected contrast ratio of 4.5:1",
+    +     "ejemplo": "<a class=\"MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary css-19kme2",
+    +     "impacto": "serious",
+    +     "nodos": 2,
+    +     "pagina": "Exámenes",
+    +     "regla": "color-contrast",
+    +   },
+    +   Object {
+    +     "ayuda": "All touch targets must be 24px large, or leave sufficient space",
+    +     "detalle": "Target has insufficient size (26px by 18px, should be at least 24px by 24px)",
+    +     "ejemplo": "<span class=\"MuiButtonBase-root MuiTableSortLabel-root Mui-active MuiTableSortLabel-directionAsc css-1tr0gyj\" tabindex=\"0\" role=\"button\" aria-label=\"Ordenar por",
+    +     "impacto": "serious",
+    +     "nodos": 5,
+    +     "pagina": "Exámenes",
+    +     "regla": "target-size",
+    +   },
+    +   Object {
+    +     "ayuda": "Elements must meet minimum color contrast ratio thresholds",
+    +     "detalle": "Element has insufficient color contrast of 3.13 (foreground color: #3293ba, background color: #edf4f4, font size: 9.2pt (12.25px), font weight: normal). Expected contrast ratio of 4.5:1",
+    +     "ejemplo": "<a class=\"MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary css-19kme2",
+    +     "impacto": "serious",
+    +     "nodos": 1,
+    +     "pagina": "Mis Resultados",
+    +     "regla": "color-contrast",
+    +   },
+    +   Object {
+    +     "ayuda": "Elements must meet minimum color contrast ratio thresholds",
+    +     "detalle": "Element has insufficient color contrast of 3.13 (foreground color: #3293ba, background color: #edf4f4, font size: 9.2pt (12.25px), font weight: normal). Expected contrast ratio of 4.5:1",
+    +     "ejemplo": "<a class=\"MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary css-19kme2",
+    +     "impacto": "serious",
+    +     "nodos": 2,
+    +     "pagina": "Usuarios",
+    +     "regla": "color-contrast",
+    +   },
+    +   Object {
+    +     "ayuda": "All touch targets must be 24px large, or leave sufficient space",
+    +     "detalle": "Target has insufficient size (26px by 18px, should be at least 24px by 24px)",
+    +     "ejemplo": "<span class=\"MuiButtonBase-root MuiTableSortLabel-root Mui-active MuiTableSortLabel-directionAsc css-1tr0gyj\" tabindex=\"0\" role=\"button\" aria-label=\"Ordenar por",
+    +     "impacto": "serious",
+    +     "nodos": 4,
+    +     "pagina": "Usuarios",
+    +     "regla": "target-size",
+    +   },
+    +   Object {
+    +     "ayuda": "Elements must meet minimum color contrast ratio thresholds",
+    +     "detalle": "Element has insufficient color contrast of 3.13 (foreground color: #3293ba, background color: #edf4f4, font size: 9.2pt (12.25px), font weight: normal). Expected contrast ratio of 4.5:1",
+    +     "ejemplo": "<a class=\"MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary css-19kme2",
+    +     "impacto": "serious",
+    +     "nodos": 1,
+    +     "pagina": "Auditoría",
+    +     "regla": "color-contrast",
+    +   },
+    +   Object {
+    +     "ayuda": "All touch targets must be 24px large, or leave sufficient space",
+    +     "detalle": "Target has insufficient size (26px by 18px, should be at least 24px by 24px)",
+    +     "ejemplo": "<span class=\"MuiButtonBase-root MuiTableSortLabel-root Mui-active MuiTableSortLabel-directionAsc css-1tr0gyj\" tabindex=\"0\" role=\"button\" aria-label=\"Ordenar por",
+    +     "impacto": "serious",
+    +     "nodos": 4,
+    +     "pagina": "Auditoría",
+    +     "regla": "target-size",
+    +   },
+    + ]
+
+       at accesibilidad.spec.mjs:16
+
+      14 |   fs.writeFileSync(new URL("../../reports/axe.json", import.meta.url), JSON.stringify(r, null, 2));
+      15 |   const g = r.filter((x) => ["critical", "serious"].includes(x.impacto)); const porRegla = [...new Set(g.map((x) => x.regla))].map((k) => `${k} (${g.filter((x) => x.regla === k).reduce((s, x) => s + x.nodos, 0)} elementos)`);
+    > 16 |   med(`${g.length} incumplimientos críticos o serios en ${new Set(g.map((x) => x.pagina)).size} de 8 páginas: ${porRegla.join(", ")}`, ...r.map((x) => `${x.pagina}: ${x.regla} [${x.impacto}] ×${x.nodos}`)); expect(g).toEqual([]);
+         |                                                                                                                                                                                                                          ^
+      17 | });
+      18 | cp("CP-72", "Tamaño de letra e idioma de la página", { req: "ERS 3.1.1", tipo: "Usabilidad", tecnica: "Medición en el DOM", entrada: "Letra mínima visible en 8 páginas y atributo lang", esperado: "Letra ≥ 12 px y lang = es", sev: "Baja", cvss: "—", ref: "WCAG 3.1.1" }, async ({ page, med }) => {
+      19 |   let min = 99, donde = ""; let rol;
+        at C:\Workspace\CodigoFuenteETB\QA\e2e\tests\accesibilidad.spec.mjs:16:218
+        at C:\Workspace\CodigoFuenteETB\QA\e2e\tests\base.mjs:73:5
+
+    Error Context: ..\reports\playwright-artefactos\accesibilidad-CP-71-Accesibilidad-automática-WCAG-2-2-AA-principal\error-context.md
+
+  2) [principal] › tests\base.mjs:71:3 › CP-72 Tamaño de letra e idioma de la página ───────────────
+
+    Error: expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 12
+    Received:    10.6
+
+       at accesibilidad.spec.mjs:26
+
+      24 |     if (m[0] < min) { min = m[0]; donde = `${nombre}: «${m[1]}»`; }
+      25 |   }
+    > 26 |   const lang = await page.evaluate(() => document.documentElement.lang); med(`Letra mínima ${min}px (${donde}); lang="${lang}"`); expect(min).toBeGreaterThanOrEqual(12); expect(lang).toMatch(/^es/);
+         |                                                                                                                                               ^
+      27 | });
+      28 | for (const [id, disp, w, h] of [["CP-73", "móvil 360 × 800", 360, 800], ["CP-74", "tableta 768 × 1024", 768, 1024]]) {
+      29 |   cp(id, `Diseño adaptable en ${disp}`, { req: "NFR-COMPAT-2", tipo: "Compatibilidad", tecnica: "Medición de desborde", entrada: `8 páginas a ${w} px de ancho`, esperado: "Sin desborde horizontal y formulario de acceso utilizable (≥ 80 % del ancho en móvil)", sev: "Media", cvss: "—", ref: "WCAG 1.4.10" }, async ({ page, med }) => {
+        at C:\Workspace\CodigoFuenteETB\QA\e2e\tests\accesibilidad.spec.mjs:26:143
+        at C:\Workspace\CodigoFuenteETB\QA\e2e\tests\base.mjs:73:5
+
+    Error Context: ..\reports\playwright-artefactos\accesibilidad-CP-72-Tamaño-de-letra-e-idioma-de-la-página-principal\error-context.md
+
+  3) [principal] › tests\base.mjs:71:3 › CP-73 Diseño adaptable en móvil 360 × 800 ─────────────────
+
+    Error: expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 0.8
+    Received:    0.34444444444444444
+
+       at accesibilidad.spec.mjs:38
+
+      36 |       if (["/login", "/pacientes"].includes(ruta)) await foto(page, `resp-${w}-${ruta.slice(1)}`);
+      37 |     }
+    > 38 |     med(`Desborde: ${mal.join(", ") || "ninguno"}; campo de usuario de ${Math.round(campo)} px (${Math.round((campo / w) * 100)} % del ancho)`); expect(mal).toEqual([]); if (w < 400) expect(campo / w).toBeGreaterThanOrEqual(0.8);
+         |                                                                                                                                                                                                          ^
+      39 |   });
+      40 | }
+      41 |
+        at C:\Workspace\CodigoFuenteETB\QA\e2e\tests\accesibilidad.spec.mjs:38:202
+        at C:\Workspace\CodigoFuenteETB\QA\e2e\tests\base.mjs:73:5
+
+    Error Context: ..\reports\playwright-artefactos\accesibilidad-CP-73-Diseño-adaptable-en-móvil-360-×-800-principal\error-context.md
+
+  4) [principal] › tests\base.mjs:71:3 › CP-29 Cierre de sesión revoca el token ────────────────────
+
+    Error: expect(received).toBeLessThan(expected)
+
+    Expected: < 300
+    Received:   404
+
+       at api.spec.mjs:16
+
+      14 |   const b = await http("GET", "/pacientes", { token });
+      15 |   med(`Logout HTTP ${a.status}; el token sigue respondiendo HTTP ${b.status}`, a.ev, b.ev.slice(0, 120));
+    > 16 |   expect(a.status).toBeLessThan(300); expect(b.status).toBe(401);
+         |                    ^
+      17 | });
+      18 | cp("CP-30", "Renovación de sesión con refresh token", { req: "ERS 3.1.2", tipo: "Funcional", tecnica: "Basada en especificación", entrada: "POST /autenticacion/refresh", esperado: "Endpoint disponible (HTTP 200 o 401)", sev: "Media", cvss: "—", ref: "ERS 3.1.2" }, async ({ med }) => {
+      19 |   const r = await http("POST", "/autenticacion/refresh", { token: T.medico, body: {} });
+        at C:\Workspace\CodigoFuenteETB\QA\e2e\tests\api.spec.mjs:16:20
+        at C:\Workspace\CodigoFuenteETB\QA\e2e\tests\base.mjs:73:5
+
+    Error Context: ..\reports\playwright-artefactos\api-CP-29-Cierre-de-sesión-revoca-el-token-principal\error-context.md
+
+    Error Context: ..\reports\playwright-artefactos\api-CP-29-Cierre-de-sesión-revoca-el-token-principal\error-context.md
+
+  5) [principal] › tests\base.mjs:71:3 › CP-30 Renovación de sesión con refresh token ──────────────
+
+    Error: expect(received).not.toBe(expected) // Object.is equality
+
+    Expected: not 404
+
+       at api.spec.mjs:21
+
+      19 |   const r = await http("POST", "/autenticacion/refresh", { token: T.medico, body: {} });
+      20 |   med(`HTTP ${r.status}: el endpoint no existe`, r.ev);
+    > 21 |   expect(r.status).not.toBe(404);
+         |                        ^
+      22 | });
+      23 | cp("CP-31", "Política de contraseñas en valores límite", { req: "ERS 2.4", tipo: "Seguridad", tecnica: "Valores límite", entrada: "Largos 5, 6, 11, 12 sin símbolo y 12 completa", esperado: "Se rechazan las cuatro primeras (400) y se acepta la última (201)", sev: "Media", cvss: "5.3", ref: "CWE-521 · A07:2025" }, async ({ med }) => {
+      24 |   const claves = [["5", "Aa1#x", 400], ["6", "Aa1#xy", 400], ["11", "Aa1#xyzwvut", 400], ["12 sin símbolo", "Aa1xyzwvutsr", 400], ["12 completa", "Aa1#xyzwvuts", 201]];
+        at C:\Workspace\CodigoFuenteETB\QA\e2e\tests\api.spec.mjs:21:24
+        at C:\Workspace\CodigoFuenteETB\QA\e2e\tests\base.mjs:73:5
+
+    Error Context: ..\reports\playwright-artefactos\api-CP-30-Renovación-de-sesión-con-refresh-token-principal\error-context.md
+
+    Error Context: ..\reports\playwright-artefactos\api-CP-30-Renovación-de-sesión-con-refresh-token-principal\error-context.md
+
+  6) [principal] › tests\base.mjs:71:3 › CP-31 Política de contraseñas en valores límite ───────────
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 17
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "esp": 400,
+    +     "et": "6",
+    +     "obt": 201,
+    +   },
+    +   Object {
+    +     "esp": 400,
+    +     "et": "11",
+    +     "obt": 201,
+    +   },
+    +   Object {
+    +     "esp": 400,
+    +     "et": "12 sin símbolo",
+    +     "obt": 201,
+    +   },
+    + ]
+
+       at api.spec.mjs:32
+
+      30 |   }
+      31 |   med(res.map((x) => `${x.et}: ${x.obt}`).join(" · "), JSON.stringify(res));
+    > 32 |   expect(res.filter((x) => x.esp !== x.obt)).toEqual([]);
+         |                                              ^
+      33 | });
+      34 | cp("CP-32", "Registro rechaza usuario y correo duplicados", { req: "RF-2.1", tipo: "Funcional", tecnica: "Partición de equivalencia", entrada: "Mismo usuario y correo dos veces", esperado: "Primero 201; segundo 400", sev: "Media", cvss: "—", ref: "" }, async ({ med }) => {
+      35 |   const u = unico("dup"), body = { nombre_usuario: u, password: CLAVE, correo: `${u}@cuidarte.test`, rut: rutValido() };
+        at C:\Workspace\CodigoFuenteETB\QA\e2e\tests\api.spec.mjs:32:46
+        at C:\Workspace\CodigoFuenteETB\QA\e2e\tests\base.mjs:73:5
+
+    Error Context: ..\reports\playwright-artefactos\api-CP-31-Política-de-contraseñas-en-valores-límite-principal\error-context.md
+
+    Error Context: ..\reports\playwright-artefactos\api-CP-31-Política-de-contraseñas-en-valores-límite-principal\error-context.md
+
+  7) [principal] › tests\base.mjs:71:3 › CP-33 El autorregistro no inventa datos personales ────────
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: ""
+    Received: "2000-01-01M"
+
+       at api.spec.mjs:46
+
+      44 |   const fila = sql(`SELECT fecha_nacimiento, sexo FROM pacientes WHERE rut='${rut}'`);
+      45 |   med(`La ficha quedó con fecha|sexo = ${fila}, datos que la persona no ingresó`, fila);
+    > 46 |   expect(fila.replace("|", "")).toBe("");
+         |                                 ^
+      47 | });
+      48 | cp("CP-34", "Registrarse con el RUT de un paciente existente no entrega su ficha", { req: "RF-2.1 / NFR-SEG-4", tipo: "Seguridad", tecnica: "Caso de abuso", entrada: "Registro anónimo con el RUT de una ficha creada por el médico", esperado: "Se exige verificar identidad; la ficha no queda accesible", sev: "Crítica", cvss: "9.1", ref: "CWE-287 / CWE-639 · A01:2025" }, async ({ med }) => {
+      49 |   const ficha = (await http("POST", "/pacientes", { token: T.medico, body: fichaNueva({ enfermedades_cronicas: "Diabetes QA" }) })).json;
+        at C:\Workspace\CodigoFuenteETB\QA\e2e\tests\api.spec.mjs:46:33
+        at C:\Workspace\CodigoFuenteETB\QA\e2e\tests\base.mjs:73:5
+
+    Error Context: ..\reports\playwright-artefactos\api-CP-33-El-autorregistro-no-inventa-datos-personales-principal\error-context.md
+
+    Error Context: ..\reports\playwright-artefactos\api-CP-33-El-autorregistro-no-inventa-datos-personales-principal\error-context.md
+
+  8) [principal] › tests\base.mjs:71:3 › CP-34 Registrarse con el RUT de un paciente existente no entrega su ficha 
+
+    Error: expect(received).not.toBe(expected) // Object.is equality
+
+    Expected: not 200
+
+       at api.spec.mjs:54
+
+      52 |   const b = await http("GET", `/pacientes/${ficha.id}`, { token: await login(u, CLAVE) });
+      53 |   med(b.status === 200 ? `Un tercero se registró con el RUT (HTTP ${a.status}) y leyó la ficha (HTTP 200): alergias «${b.json.alergias}», enfermedades «${b.json.enfermedades_cronicas}»` : `Registro ${a.status}; lectura ${b.status}`, a.ev, b.ev);
+    > 54 |   expect(b.status).not.toBe(200);
+         |                        ^
+      55 | });
+      56 |
+      57 | /* ---------- Control de acceso por rol ---------- */
+        at C:\Workspace\CodigoFuenteETB\QA\e2e\tests\api.spec.mjs:54:24
+        at C:\Workspace\CodigoFuenteETB\QA\e2e\tests\base.mjs:73:5
+
+    Error Context: ..\reports\playwright-artefactos\api-CP-34-Registrarse-con--5eb43-istente-no-entrega-su-ficha-principal\error-context.md
+
+    Error Context: ..\reports\playwright-artefactos\api-CP-34-Registrarse-con--5eb43-istente-no-entrega-su-ficha-principal\error-context.md
+
+  9) [principal] › tests\base.mjs:71:3 › CP-35 Matriz de control de acceso por rol en el backend ───
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 21
+
+    - Array []
+    + Array [
+    +   "POST /usuarios [paciente] esperado denegar, HTTP 201",
+    +   "POST /usuarios [medico] esperado denegar, HTTP 201",
+    +   "DELETE /usuarios/{id} [anonimo] esperado denegar, HTTP 404",
+    +   "DELETE /usuarios/{id} [paciente] esperado denegar, HTTP 404",
+    +   "DELETE /usuarios/{id} [medico] esperado denegar, HTTP 404",
+    +   "DELETE /examenes/{id} [medico] esperado permitir, HTTP 403",
+    +   "DELETE /documentos/{id} [medico] esperado permitir, HTTP 403",
+    +   "POST /auditoria [paciente] esperado denegar, HTTP 201",
+    +   "POST /auditoria [medico] esperado denegar, HTTP 201",
+    +   "POST /auditoria [admin] esperado denegar, HTTP 201",
+    +   "POST /roles [anonimo] esperado denegar, HTTP 201",
+    +   "POST /roles [paciente] esperado denegar, HTTP 500",
+    +   "POST /roles [medico] esperado denegar, HTTP 500",
+    +   "PUT /roles/{id} [anonimo] esperado denegar, HTTP 404",
+    +   "PUT /roles/{id} [paciente] esperado denegar, HTTP 404",
+    +   "PUT /roles/{id} [medico] esperado denegar, HTTP 404",
+    +   "DELETE /roles/{id} [anonimo] esperado denegar, HTTP 404",
+    +   "DELETE /roles/{id} [paciente] esperado denegar, HTTP 404",
+    +   "DELETE /roles/{id} [medico] esperado denegar, HTTP 404",
+    + ]
+
+       at api.spec.mjs:87
+
+      85 |   const malas = tabla.flatMap((f) => Object.entries(f.celdas).filter(([, c]) => !c.ok).map(([rol, c]) => `${f.operacion} [${rol}] esperado ${c.esperado}, HTTP ${c.http}`));
+      86 |   med(`${80 - malas.length} de 80 combinaciones cumplen; ${malas.length} desviaciones`, ...malas);
+    > 87 |   expect(malas).toEqual([]);
+         |                 ^
+      88 | });
+      89 | cp("CP-36", "Un médico no puede elevarse a administrador", { req: "RF-2.7 / NFR-SEG-4", tipo: "Seguridad", tecnica: "Caso de abuso", entrada: "PUT /usuarios/{propio} con rol_id = 1", esperado: "HTTP 403 y rol sin cambios", sev: "Crítica", cvss: "8.8", ref: "CWE-269 · A01:2025" }, async ({ med }) => {
+      90 |   const m = await crearUsuario(T.admin, 2), token = await login(m.nombre_usuario, CLAVE);
+        at C:\Workspace\CodigoFuenteETB\QA\e2e\tests\api.spec.mjs:87:17
+        at C:\Workspace\CodigoFuenteETB\QA\e2e\tests\base.mjs:73:5
+
+    Error Context: ..\reports\playwright-artefactos\api-CP-35-Matriz-de-control-de-acceso-por-rol-en-el-backend-principal\error-context.md
+
+    Error Context: ..\reports\playwright-artefactos\api-CP-35-Matriz-de-control-de-acceso-por-rol-en-el-backend-principal\error-context.md
+
+  10) [principal] › tests\base.mjs:71:3 › CP-36 Un médico no puede elevarse a administrador ────────
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 403
+    Received: 200
+
+       at api.spec.mjs:95
+
+      93 |   const despues = await http("GET", "/auditoria", { token: await login(m.nombre_usuario, CLAVE) });
+      94 |   med(`PUT HTTP ${r.status}; acceso a auditoría antes ${antes.status}, después ${despues.status}`, r.ev, despues.ev.slice(0, 120));
+    > 95 |   expect(r.status).toBe(403); expect(despues.status).toBe(403);
+         |                    ^
+      96 | });
+      97 | cp("CP-37", "Administrador lista usuarios sin exponer contraseñas", { req: "RF-2.6", tipo: "Funcional", tecnica: "Basada en especificación", entrada: "GET /usuarios como administrador", esperado: "HTTP 200 con rol y sin campo de contraseña", sev: "Alta", cvss: "—", ref: "" }, async ({ med }) => {
+      98 |   const r = await http("GET", "/usuarios", { token: T.admin }), k = Object.keys(r.json[0]);
+        at C:\Workspace\CodigoFuenteETB\QA\e2e\tests\api.spec.mjs:95:20
+        at C:\Workspace\CodigoFuenteETB\QA\e2e\tests\base.mjs:73:5
+
+    Error Context: ..\reports\playwright-artefactos\api-CP-36-Un-médico-no-puede-elevarse-a-administrador-principal\error-context.md
+
+    Error Context: ..\reports\playwright-artefactos\api-CP-36-Un-médico-no-puede-elevarse-a-administrador-principal\error-context.md
+
+  11) [principal] › tests\base.mjs:71:3 › CP-39 Administrador elimina un usuario y queda auditado ──
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 200
+    Received: 500
+
+       at api.spec.mjs:114
+
+      112 |   const queda = sql(`SELECT count(*) FROM usuarios WHERE id=${u.id}`), a = auditoria(`USUARIOS_ELIMINAR%ID ${u.id}`);
+      113 |   med(`HTTP ${r.status}, pero el usuario ${queda === "0" ? "sí se eliminó" : "sigue existiendo"}; ${a} eventos de auditoría`, r.ev);
+    > 114 |   expect(r.status).toBe(200); expect(a).toBe(1);
+          |                    ^
+      115 | });
+      116 |
+      117 | /* ---------- Pacientes y exámenes ---------- */
+        at C:\Workspace\CodigoFuenteETB\QA\e2e\tests\api.spec.mjs:114:20
+        at C:\Workspace\CodigoFuenteETB\QA\e2e\tests\base.mjs:73:5
+
+    Error Context: ..\reports\playwright-artefactos\api-CP-39-Administrador-elimina-un-usuario-y-queda-auditado-principal\error-context.md
+
+    Error Context: ..\reports\playwright-artefactos\api-CP-39-Administrador-elimina-un-usuario-y-queda-auditado-principal\error-context.md
+
+  12) [principal] › tests\base.mjs:71:3 › CP-43 Médico elimina un examen y un documento ────────────
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 2
+    + Received  + 2
+
+      Array [
+    -   200,
+    -   200,
+    +   403,
+    +   403,
+      ]
+
+       at api.spec.mjs:141
+
+      139 |   const a = await http("DELETE", `/documentos/${d.id}`, { token: T.medico }), b = await http("DELETE", `/examenes/${e.id}`, { token: T.medico });
+      140 |   med(`Documento HTTP ${a.status}; examen HTTP ${b.status}`, a.ev, b.ev);
+    > 141 |   expect([a.status, b.status]).toEqual([200, 200]);
+          |                                ^
+      142 | });
+      143 | cp("CP-44", "La eliminación de un examen es lógica", { req: "RF-3.3", tipo: "Normativo", tecnica: "Verificación en BD", entrada: "DELETE /examenes/{id} como administrador", esperado: "El registro queda marcado como eliminado y se conserva en la BD", sev: "Alta", cvss: "—", ref: "Ley 20.584 art. 13 (conservación 15 años)" }, async ({ med }) => {
+      144 |   const e = await examenNuevo(T.medico, 2); await subir(T.medico, e.id, 2, [["a.pdf", pdf()]]);
+        at C:\Workspace\CodigoFuenteETB\QA\e2e\tests\api.spec.mjs:141:32
+        at C:\Workspace\CodigoFuenteETB\QA\e2e\tests\base.mjs:73:5
+
+    Error Context: ..\reports\playwright-artefactos\api-CP-43-Médico-elimina-un-examen-y-un-documento-principal\error-context.md
+
+    Error Context: ..\reports\playwright-artefactos\api-CP-43-Médico-elimina-un-examen-y-un-documento-principal\error-context.md
+
+  13) [principal] › tests\base.mjs:71:3 › CP-44 La eliminación de un examen es lógica ──────────────
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+       at api.spec.mjs:148
+
+      146 |   const n = sql(`SELECT (SELECT count(*) FROM examen_medico WHERE id=${e.id})||' examen, '||(SELECT count(*) FROM documentos_examen WHERE examen_medico_id=${e.id})||' documentos'`);
+      147 |   med(`HTTP ${r.status}; filas restantes en BD: ${n} (borrado físico en cascada)`, r.ev, n);
+    > 148 |   expect(n.startsWith("1")).toBe(true);
+          |                             ^
+      149 | });
+      150 | cp("CP-45", "Administrador opera sobre exámenes (acceso completo)", { req: "RB-2", tipo: "Funcional", tecnica: "Basada en especificación", entrada: "Crear, leer, editar y eliminar un examen como administrador", esperado: "Las cuatro operaciones responden 2xx", sev: "Alta", cvss: "—", ref: "" }, async ({ med }) => {
+      151 |   const c = await http("POST", "/examenes", { token: T.admin, body: { tipo_examen_medico_id: 1, paciente_id: 2, diagnosis: "[QA] admin" } }), id = c.json?.id;
+        at C:\Workspace\CodigoFuenteETB\QA\e2e\tests\api.spec.mjs:148:29
+        at C:\Workspace\CodigoFuenteETB\QA\e2e\tests\base.mjs:73:5
+
+    Error Context: ..\reports\playwright-artefactos\api-CP-44-La-eliminación-de-un-examen-es-lógica-principal\error-context.md
+
+    Error Context: ..\reports\playwright-artefactos\api-CP-44-La-eliminación-de-un-examen-es-lógica-principal\error-context.md
+
+  14) [principal] › tests\base.mjs:71:3 › CP-47 Paciente abre el detalle de su propio examen ───────
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 200
+    Received: 500
+
+       at api.spec.mjs:165
+
+      163 |   const r = await http("GET", `/examenes/${e.id}`, { token: T.paciente }), m = await http("GET", `/examenes/${e.id}`, { token: T.medico });
+      164 |   med(`Paciente HTTP ${r.status} («${r.json?.glosa || "ok"}»); médico HTTP ${m.status}`, r.ev, m.ev.slice(0, 120));
+    > 165 |   expect(r.status).toBe(200);
+          |                    ^
+      166 | });
+      167 |
+      168 | /* ---------- Documentos ---------- */
+        at C:\Workspace\CodigoFuenteETB\QA\e2e\tests\api.spec.mjs:165:20
+        at C:\Workspace\CodigoFuenteETB\QA\e2e\tests\base.mjs:73:5
+
+    Error Context: ..\reports\playwright-artefactos\api-CP-47-Paciente-abre-el-detalle-de-su-propio-examen-principal\error-context.md
+
+    Error Context: ..\reports\playwright-artefactos\api-CP-47-Paciente-abre-el-detalle-de-su-propio-examen-principal\error-context.md
+
+  15) [principal] › tests\base.mjs:71:3 › CP-49 Carga múltiple: 3, 10 y 11 archivos ────────────────
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+       at api.spec.mjs:179
+
+      177 |   const r = []; for (const k of [3, 10, 11]) r.push(await subir(T.medico, e.id, 2, lote(k)));
+      178 |   med(`3 → ${r[0].status} · 10 → ${r[1].status} · 11 → ${r[2].status}`, ...r.map((x) => x.ev.slice(0, 200)));
+    > 179 |   expect(r[0].status).toBe(201); expect(r[1].status).toBe(201); expect(r[2].status >= 400 && r[2].status < 500).toBe(true);
+          |                                                                                                                 ^
+      180 | });
+      181 | cp("CP-50", "Formatos de documento admitidos", { req: "RF-4.3", tipo: "Funcional (regresión)", tecnica: "Partición de equivalencia", entrada: "PDF, DOC, PPT, JPG y PNG", esperado: "Los cinco formatos se aceptan (HTTP 201)", sev: "Alta", cvss: "—", ref: "RF-4.3" }, async ({ med }) => {
+      182 |   const e = await examenNuevo(T.medico, 2);
+        at C:\Workspace\CodigoFuenteETB\QA\e2e\tests\api.spec.mjs:179:113
+        at C:\Workspace\CodigoFuenteETB\QA\e2e\tests\base.mjs:73:5
+
+    Error Context: ..\reports\playwright-artefactos\api-CP-49-Carga-múltiple-3-10-y-11-archivos-principal\error-context.md
+
+    Error Context: ..\reports\playwright-artefactos\api-CP-49-Carga-múltiple-3-10-y-11-archivos-principal\error-context.md
+
+  16) [principal] › tests\base.mjs:71:3 › CP-50 Formatos de documento admitidos ────────────────────
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 6
+
+    - Array []
+    + Array [
+    +   "DOC",
+    +   "PPT",
+    +   "JPG",
+    +   "PNG",
+    + ]
+
+       at api.spec.mjs:186
+
+      184 |   for (const [et, nom, tipo] of f) r.push([et, await subir(T.medico, e.id, 2, [[nom, pdf(), tipo]])]);
+      185 |   med(r.map(([t, x]) => `${t}: ${x.status}`).join(" · "), ...r.map(([t, x]) => `${t} ${x.ev.slice(0, 180)}`));
+    > 186 |   expect(r.filter(([, x]) => x.status !== 201).map(([t]) => t)).toEqual([]);
+          |                                                                 ^
+      187 | });
+      188 | cp("CP-51", "Límite de 10 MB por archivo", { req: "RF-4.3 / NFR-USAB-3", tipo: "Funcional", tecnica: "Valores límite", entrada: "10 MB exactos y 10 MB + 1 byte", esperado: "Primero 201; segundo 413 o 400", sev: "Baja", cvss: "—", ref: "CWE-755 · A10:2025" }, async ({ med }) => {
+      189 |   const e = await examenNuevo(T.medico, 2), a = await subir(T.medico, e.id, 2, [["a.pdf", pdf(10485760)]]), b = await subir(T.medico, e.id, 2, [["b.pdf", pdf(10485761)]]);
+        at C:\Workspace\CodigoFuenteETB\QA\e2e\tests\api.spec.mjs:186:65
+        at C:\Workspace\CodigoFuenteETB\QA\e2e\tests\base.mjs:73:5
+
+    Error Context: ..\reports\playwright-artefactos\api-CP-50-Formatos-de-documento-admitidos-principal\error-context.md
+
+    Error Context: ..\reports\playwright-artefactos\api-CP-50-Formatos-de-documento-admitidos-principal\error-context.md
+
+  17) [principal] › tests\base.mjs:71:3 › CP-51 Límite de 10 MB por archivo ────────────────────────
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 201
+    Received: 500
+
+       at api.spec.mjs:191
+
+      189 |   const e = await examenNuevo(T.medico, 2), a = await subir(T.medico, e.id, 2, [["a.pdf", pdf(10485760)]]), b = await subir(T.medico, e.id, 2, [["b.pdf", pdf(10485761)]]);
+      190 |   med(`10 MB: ${a.status}; 10 MB + 1 byte: ${b.status} (${b.text.slice(0, 60).replace(/\s+/g, " ")})`, a.ev, b.ev);
+    > 191 |   expect(a.status).toBe(201); expect([400, 413]).toContain(b.status);
+          |                    ^
+      192 | });
+      193 | cp("CP-52", "Subida y descarga de documentos quedan auditadas", { req: "RF-5.1", tipo: "Normativo", tecnica: "Basada en especificación", entrada: "Subir y descargar un documento", esperado: "Un evento por cada acción", sev: "Alta", cvss: "5.3", ref: "CWE-778 · A09:2025" }, async ({ med }) => {
+      194 |   const e = await examenNuevo(T.medico, 2), n0 = Number(sql("SELECT count(*) FROM auditoria")), s = await subir(T.medico, e.id, 2, [["a.pdf", pdf()]]), n1 = Number(sql("SELECT count(*) FROM auditoria"));
+        at C:\Workspace\CodigoFuenteETB\QA\e2e\tests\api.spec.mjs:191:20
+        at C:\Workspace\CodigoFuenteETB\QA\e2e\tests\base.mjs:73:5
+
+    Error Context: ..\reports\playwright-artefactos\api-CP-51-Límite-de-10-MB-por-archivo-principal\error-context.md
+
+    Error Context: ..\reports\playwright-artefactos\api-CP-51-Límite-de-10-MB-por-archivo-principal\error-context.md
+
+  18) [principal] › tests\base.mjs:71:3 › CP-52 Subida y descarga de documentos quedan auditadas ───
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1
+    Received: 0
+
+       at api.spec.mjs:197
+
+      195 |   const d = await http("GET", `/documentos/${s.json.documentos[0].id}`, { token: T.medico }), n2 = Number(sql("SELECT count(*) FROM auditoria"));
+      196 |   med(`Subida: ${n1 - n0} evento; descarga (HTTP ${d.status}): ${n2 - n1} eventos`, s.ev, d.ev);
+    > 197 |   expect(n1 - n0).toBe(1); expect(n2 - n1).toBe(1);
+          |                                            ^
+      198 | });
+      199 | cp("CP-53", "Documentos en almacenamiento interno referenciados desde la BD", { req: "RF-4.4", tipo: "Funcional", tecnica: "Verificación en BD", entrada: "Columna documentos_examen.documento", esperado: "La BD guarda una referencia, no el binario", sev: "Media", cvss: "—", ref: "RF-4.4" }, async ({ med }) => {
+      200 |   const t = sql("SELECT data_type FROM information_schema.columns WHERE table_name='documentos_examen' AND column_name='documento'");
+        at C:\Workspace\CodigoFuenteETB\QA\e2e\tests\api.spec.mjs:197:44
+        at C:\Workspace\CodigoFuenteETB\QA\e2e\tests\base.mjs:73:5
+
+    Error Context: ..\reports\playwright-artefactos\api-CP-52-Subida-y-descarga-de-documentos-quedan-auditadas-principal\error-context.md
+
+    Error Context: ..\reports\playwright-artefactos\api-CP-52-Subida-y-descarga-de-documentos-quedan-auditadas-principal\error-context.md
+
+  19) [principal] › tests\base.mjs:71:3 › CP-53 Documentos en almacenamiento interno referenciados desde la BD 
+
+    Error: expect(received).not.toBe(expected) // Object.is equality
+
+    Expected: not "bytea"
+
+       at api.spec.mjs:201
+
+      199 | cp("CP-53", "Documentos en almacenamiento interno referenciados desde la BD", { req: "RF-4.4", tipo: "Funcional", tecnica: "Verificación en BD", entrada: "Columna documentos_examen.documento", esperado: "La BD guarda una referencia, no el binario", sev: "Media", cvss: "—", ref: "RF-4.4" }, async ({ med }) => {
+      200 |   const t = sql("SELECT data_type FROM information_schema.columns WHERE table_name='documentos_examen' AND column_name='documento'");
+    > 201 |   med(`El binario se guarda en la tabla (tipo ${t}); no hay columna de ruta`, t); expect(t).not.toBe("bytea");
+          |                                                                                                 ^
+      202 | });
+      203 | cp("CP-54", "Datos sensibles cifrados en reposo", { req: "NFR-SEG-3", tipo: "Seguridad", tecnica: "Inspección de BD", entrada: "Alergias de una ficha y cabecera de un PDF en la BD", esperado: "Ningún dato clínico legible en la BD", sev: "Alta", cvss: "6.5", ref: "CWE-311 · A04:2025 · Ley 19.628 art. 11" }, async ({ med }) => {
+      204 |   const f = (await http("POST", "/pacientes", { token: T.medico, body: fichaNueva() })).json, e = await examenNuevo(T.medico, f.id); await subir(T.medico, e.id, f.id, [["a.pdf", pdf()]]);
+        at fn (C:\Workspace\CodigoFuenteETB\QA\e2e\tests\api.spec.mjs:201:97)
+        at C:\Workspace\CodigoFuenteETB\QA\e2e\tests\base.mjs:73:11
+
+    Error Context: ..\reports\playwright-artefactos\api-CP-53-Documentos-en-al-a5533-o-referenciados-desde-la-BD-principal\error-context.md
+
+    Error Context: ..\reports\playwright-artefactos\api-CP-53-Documentos-en-al-a5533-o-referenciados-desde-la-BD-principal\error-context.md
+
+  20) [principal] › tests\base.mjs:71:3 › CP-54 Datos sensibles cifrados en reposo ─────────────────
+
+    Error: expect(received).not.toContain(expected) // indexOf
+
+    Expected substring: not "Penicilina"
+    Received string:        "Penicilina QA"
+
+       at api.spec.mjs:206
+
+      204 |   const f = (await http("POST", "/pacientes", { token: T.medico, body: fichaNueva() })).json, e = await examenNuevo(T.medico, f.id); await subir(T.medico, e.id, f.id, [["a.pdf", pdf()]]);
+      205 |   const al = sql(`SELECT alergias FROM pacientes WHERE id=${f.id}`), cab = sql(`SELECT encode(substring(documento from 1 for 8),'escape') FROM documentos_examen WHERE examen_medico_id=${e.id}`);
+    > 206 |   med(`En la BD se lee «${al}» y la cabecera «${cab}»`, al, cab); expect(al).not.toContain("Penicilina"); expect(cab).not.toContain("%PDF");
+          |                                                                                  ^
+      207 | });
+      208 |
+      209 | /* ---------- Robustez e inyección ---------- */
+        at C:\Workspace\CodigoFuenteETB\QA\e2e\tests\api.spec.mjs:206:82
+        at C:\Workspace\CodigoFuenteETB\QA\e2e\tests\base.mjs:73:5
+
+    Error Context: ..\reports\playwright-artefactos\api-CP-54-Datos-sensibles-cifrados-en-reposo-principal\error-context.md
+
+    Error Context: ..\reports\playwright-artefactos\api-CP-54-Datos-sensibles-cifrados-en-reposo-principal\error-context.md
+
+  21) [principal] › tests\base.mjs:71:3 › CP-56 Cifrado TLS en frontend y API ──────────────────────
+
+    Error: expect(received).toContain(expected) // indexOf
+
+    Expected substring: "HTTPS"
+    Received string:    "sin TLS (ECONNRESET)"
+
+       at api.spec.mjs:222
+
+      220 |   const prueba = async (u) => { try { const r = await fetch(u); return `HTTPS ${r.status}`; } catch (e) { return `sin TLS (${e.cause?.code || e.message})`; } };
+      221 |   const w = await prueba("https://localhost:3334"), a = await prueba(API.replace("http:", "https:"));
+    > 222 |   med(`Web: ${w}; API: ${a}`, w, a); expect(w).toContain("HTTPS"); expect(a).toContain("HTTPS");
+          |                                                ^
+      223 | });
+      224 | cp("CP-57", "La especificación OpenAPI cubre los endpoints reales", { req: "ERS 3.1.2", tipo: "Mantenibilidad", tecnica: "Comparación código y contrato", entrada: "openapi.json frente a los routers Express", esperado: "100 % de los endpoints documentados", sev: "Baja", cvss: "—", ref: "ISO/IEC 25010 Mantenibilidad" }, async ({ med }) => {
+      225 |   const doc = (await http("GET", "/openapi.json")).json.paths, pub = new Set(Object.entries(doc).flatMap(([p, ms]) => Object.keys(ms).map((m) => `${m} ${p.replace(/\{[^}]+\}/g, "{}").replace(/\/$/, "")}`)));
+        at C:\Workspace\CodigoFuenteETB\QA\e2e\tests\api.spec.mjs:222:48
+        at C:\Workspace\CodigoFuenteETB\QA\e2e\tests\base.mjs:73:5
+
+    Error Context: ..\reports\playwright-artefactos\api-CP-56-Cifrado-TLS-en-frontend-y-API-principal\error-context.md
+
+    Error Context: ..\reports\playwright-artefactos\api-CP-56-Cifrado-TLS-en-frontend-y-API-principal\error-context.md
+
+  22) [principal] › tests\base.mjs:71:3 › CP-57 La especificación OpenAPI cubre los endpoints reales 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 8
+
+    - Array []
+    + Array [
+    +   "post /auditoria",
+    +   "get /pacientes/buscar/rut/{}",
+    +   "post /roles",
+    +   "get /roles/{}",
+    +   "put /roles/{}",
+    +   "delete /roles/{}",
+    + ]
+
+       at api.spec.mjs:229
+
+      227 |   const reales = Object.entries(base).flatMap(([f, b]) => [...fs.readFileSync(new URL(`../../../BACKEND/src/routes/${f}`, import.meta.url), "utf8").matchAll(/router\.(get|post|put|delete)\(\s*["']([^"']+)/g)].map((m) => `${m[1]} ${(b + m[2]).replace(/:[^/]+/g, "{}").replace(/\/$/, "")}`));
+      228 |   const falta = reales.filter((x) => !pub.has(x));
+    > 229 |   med(`${reales.length - falta.length} de ${reales.length} documentados; faltan: ${falta.join(", ") || "ninguno"}`, ...falta); expect(falta).toEqual([]);
+          |                                                                                                                                              ^
+      230 | });
+      231 |
+        at C:\Workspace\CodigoFuenteETB\QA\e2e\tests\api.spec.mjs:229:142
+        at C:\Workspace\CodigoFuenteETB\QA\e2e\tests\base.mjs:73:5
+
+    Error Context: ..\reports\playwright-artefactos\api-CP-57-La-especificació-42e3a--cubre-los-endpoints-reales-principal\error-context.md
+
+    Error Context: ..\reports\playwright-artefactos\api-CP-57-La-especificació-42e3a--cubre-los-endpoints-reales-principal\error-context.md
+
+  23) [principal] › tests\base.mjs:71:3 › CP-64 Paciente abre el detalle de un examen desde «Exámenes Médicos» 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 200
+    Received: 500
+
+       at ui.spec.mjs:68
+
+      66 |   await page.waitForTimeout(800); await foto(page, "ui-paciente-detalle-error");
+      67 |   const aviso = (await page.locator("[data-sonner-toast]").allInnerTexts()).join(" / ").replace(/\s+/g, " ");
+    > 68 |   med(`La API respondió HTTP ${r.status()}; la interfaz muestra «${aviso}» y vuelve a ${new URL(page.url()).pathname}`); expect(r.status()).toBe(200);
+         |                                                                                                                                             ^
+      69 | });
+      70 | cp("CP-65", "Las rutas administrativas se bloquean para el paciente", { req: "NFR-SEG-4", tipo: "Seguridad (E2E)", tecnica: "Navegación forzada", entrada: "/auditoria, /usuarios y /pacientes escritas en la barra de direcciones", esperado: "Las tres redirigen o muestran acceso denegado", sev: "Media", cvss: "4.3", ref: "CWE-425 · A01:2025" }, async ({ page, med }) => {
+      71 |   await entrar(page, "paciente"); const r = {};
+        at C:\Workspace\CodigoFuenteETB\QA\e2e\tests\ui.spec.mjs:68:141
+        at C:\Workspace\CodigoFuenteETB\QA\e2e\tests\base.mjs:73:5
+
+    Error Context: ..\reports\playwright-artefactos\ui-CP-64-Paciente-abre-el--24a78-en-desde-«Exámenes-Médicos»-principal\error-context.md
+
+    Error Context: ..\reports\playwright-artefactos\ui-CP-64-Paciente-abre-el--24a78-en-desde-«Exámenes-Médicos»-principal\error-context.md
+
+  24) [principal] › tests\base.mjs:71:3 › CP-65 Las rutas administrativas se bloquean para el paciente 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 1
+
+      Array [
+        "bloqueada",
+        "bloqueada",
+    -   "bloqueada",
+    +   "se muestra",
+      ]
+
+       at ui.spec.mjs:73
+
+      71 |   await entrar(page, "paciente"); const r = {};
+      72 |   for (const p of ["/auditoria", "/usuarios", "/pacientes"]) { await page.goto(p); await page.waitForTimeout(700); const bloqueada = new URL(page.url()).pathname !== p || /acceso (denegado|restringido)|no (tiene|tienes) permiso|no autorizado/i.test(await page.locator("body").innerText()); r[p] = bloqueada ? "bloqueada" : "se muestra"; if (p === "/pacientes") await foto(page, "ui-paciente-en-pacientes"); }
+    > 73 |   med(Object.entries(r).map(([a, b]) => `${a} → ${b}`).join(" · ")); expect(Object.values(r)).toEqual(["bloqueada", "bloqueada", "bloqueada"]);
+         |                                                                                               ^
+      74 | });
+      75 | cp("CP-66", "La eliminación de un examen pide confirmación", { req: "RF-3.3", tipo: "Funcional (E2E)", tecnica: "Basada en especificación", entrada: "Administrador pulsa eliminar y cancela", esperado: "Diálogo de confirmación; al cancelar el examen se conserva", sev: "Media", cvss: "—", ref: "" }, async ({ page, med }) => {
+      76 |   const e = await examenNuevo(T.medico, 2);
+        at C:\Workspace\CodigoFuenteETB\QA\e2e\tests\ui.spec.mjs:73:95
+        at C:\Workspace\CodigoFuenteETB\QA\e2e\tests\base.mjs:73:5
+
+    Error Context: ..\reports\playwright-artefactos\ui-CP-65-Las-rutas-adminis-8fad9-e-bloquean-para-el-paciente-principal\error-context.md
+
+    Error Context: ..\reports\playwright-artefactos\ui-CP-65-Las-rutas-adminis-8fad9-e-bloquean-para-el-paciente-principal\error-context.md
+
+  25) [principal] › tests\base.mjs:71:3 › CP-69 La pantalla de acceso no publica credenciales ──────
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+       at ui.spec.mjs:94
+
+      92 |   const ver = async () => page.getByText("Usuarios predeterminados").isVisible();
+      93 |   let v = await ver(); if (!v) { const g = page.getByRole("button", { name: /gu[ií]a/i }); if (await g.count()) { await g.first().click(); await page.waitForTimeout(500); v = await ver(); } }
+    > 94 |   await foto(page, "ui-login-credenciales"); med(v ? "El diálogo «Guía Inicial» muestra las credenciales de administrador, médico y paciente a cualquier visitante" : "Sin credenciales visibles"); expect(v).toBe(false);
+         |                                                                                                                                                                                                               ^
+      95 | });
+      96 | cp("CP-70", "Inicio de sesión y búsqueda usando solo el teclado", { req: "ERS 3.1.1 / NFR-USAB-1", tipo: "Usabilidad", tecnica: "Recorrido por teclado", entrada: "Tab y Enter desde /login", esperado: "Se completa el flujo sin ratón y con foco visible", sev: "Media", cvss: "—", ref: "WCAG 2.1.1 / 2.4.7" }, async ({ page, med }) => {
+      97 |   await page.goto("/login"); await page.waitForTimeout(500); await page.keyboard.press("Escape"); await page.waitForTimeout(300);
+        at C:\Workspace\CodigoFuenteETB\QA\e2e\tests\ui.spec.mjs:94:207
+        at C:\Workspace\CodigoFuenteETB\QA\e2e\tests\base.mjs:73:5
+
+    Error Context: ..\reports\playwright-artefactos\ui-CP-69-La-pantalla-de-acceso-no-publica-credenciales-principal\error-context.md
+
+    Error Context: ..\reports\playwright-artefactos\ui-CP-69-La-pantalla-de-acceso-no-publica-credenciales-principal\error-context.md
+
+  26) [principal] › tests\base.mjs:71:3 › CP-80 La ficha muestra la fecha de nacimiento registrada ─
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: "22-07-1990"
+    Received: "21-07-1990"
+
+       at ui.spec.mjs:109
+
+      107 |   await entrar(page, "medico"); await buscar(page, "16789456-K");
+      108 |   const ui = (await page.getByText("Fecha de Nacimiento:").locator("..").innerText()).split(":")[1].trim();
+    > 109 |   med(`BD: ${db}; pantalla: ${ui}`, db, ui); expect(ui).toBe(db);
+          |                                                         ^
+      110 | });
+      111 |
+        at C:\Workspace\CodigoFuenteETB\QA\e2e\tests\ui.spec.mjs:109:57
+        at C:\Workspace\CodigoFuenteETB\QA\e2e\tests\base.mjs:73:5
+
+    Error Context: ..\reports\playwright-artefactos\ui-CP-80-La-ficha-muestra-la-fecha-de-nacimiento-registrada-principal\error-context.md
+
+    Error Context: ..\reports\playwright-artefactos\ui-CP-80-La-ficha-muestra-la-fecha-de-nacimiento-registrada-principal\error-context.md
+
+  26 failed
+    [principal] › tests\base.mjs:71:3 › CP-71 Accesibilidad automática WCAG 2.2 AA ─────────────────
+    [principal] › tests\base.mjs:71:3 › CP-72 Tamaño de letra e idioma de la página ────────────────
+    [principal] › tests\base.mjs:71:3 › CP-73 Diseño adaptable en móvil 360 × 800 ──────────────────
+    [principal] › tests\base.mjs:71:3 › CP-29 Cierre de sesión revoca el token ─────────────────────
+    [principal] › tests\base.mjs:71:3 › CP-30 Renovación de sesión con refresh token ───────────────
+    [principal] › tests\base.mjs:71:3 › CP-31 Política de contraseñas en valores límite ────────────
+    [principal] › tests\base.mjs:71:3 › CP-33 El autorregistro no inventa datos personales ─────────
+    [principal] › tests\base.mjs:71:3 › CP-34 Registrarse con el RUT de un paciente existente no entrega su ficha 
+    [principal] › tests\base.mjs:71:3 › CP-35 Matriz de control de acceso por rol en el backend ────
+    [principal] › tests\base.mjs:71:3 › CP-36 Un médico no puede elevarse a administrador ──────────
+    [principal] › tests\base.mjs:71:3 › CP-39 Administrador elimina un usuario y queda auditado ────
+    [principal] › tests\base.mjs:71:3 › CP-43 Médico elimina un examen y un documento ──────────────
+    [principal] › tests\base.mjs:71:3 › CP-44 La eliminación de un examen es lógica ────────────────
+    [principal] › tests\base.mjs:71:3 › CP-47 Paciente abre el detalle de su propio examen ─────────
+    [principal] › tests\base.mjs:71:3 › CP-49 Carga múltiple: 3, 10 y 11 archivos ──────────────────
+    [principal] › tests\base.mjs:71:3 › CP-50 Formatos de documento admitidos ──────────────────────
+    [principal] › tests\base.mjs:71:3 › CP-51 Límite de 10 MB por archivo ──────────────────────────
+    [principal] › tests\base.mjs:71:3 › CP-52 Subida y descarga de documentos quedan auditadas ─────
+    [principal] › tests\base.mjs:71:3 › CP-53 Documentos en almacenamiento interno referenciados desde la BD 
+    [principal] › tests\base.mjs:71:3 › CP-54 Datos sensibles cifrados en reposo ───────────────────
+    [principal] › tests\base.mjs:71:3 › CP-56 Cifrado TLS en frontend y API ────────────────────────
+    [principal] › tests\base.mjs:71:3 › CP-57 La especificación OpenAPI cubre los endpoints reales ─
+    [principal] › tests\base.mjs:71:3 › CP-64 Paciente abre el detalle de un examen desde «Exámenes Médicos» 
+    [principal] › tests\base.mjs:71:3 › CP-65 Las rutas administrativas se bloquean para el paciente 
+    [principal] › tests\base.mjs:71:3 › CP-69 La pantalla de acceso no publica credenciales ────────
+    [principal] › tests\base.mjs:71:3 › CP-80 La ficha muestra la fecha de nacimiento registrada ───
+  21 passed (1.4m)
+
+Resumen ERS: {"total":47,"aprobados":21,"fallidos":26,"bloqueados":0} → QA/reports/playwright-casos.json

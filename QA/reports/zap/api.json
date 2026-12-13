@@ -1,0 +1,1145 @@
+{
+	"@programName": "ZAP",
+	"@version": "2.17.0",
+	"@generated": "Sun, 13 Dec 2026 21:44:07",
+	"created": "2026-12-13T21:44:07.680814205Z",
+	"insights":[
+		{
+			"level": "Medium",
+			"reason": "Exceeded High",
+			"site": "",
+			"key": "insight.network.failure",
+			"description": "Percentage of network failures",
+			"statistic": "54"
+		},
+		{
+			"level": "Medium",
+			"reason": "Exceeded High",
+			"site": "http://host.docker.internal:4445",
+			"key": "insight.code.4xx",
+			"description": "Percentage of responses with status code 4xx",
+			"statistic": "95"
+		},
+		{
+			"level": "Low",
+			"reason": "Warning",
+			"site": "",
+			"key": "insight.log.error",
+			"description": "ZAP errors logged - see the zap.log file for details",
+			"statistic": "3"
+		},
+		{
+			"level": "Low",
+			"reason": "Warning",
+			"site": "",
+			"key": "insight.log.warn",
+			"description": "ZAP warnings logged - see the zap.log file for details",
+			"statistic": "745"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://host.docker.internal:4445",
+			"key": "insight.code.2xx",
+			"description": "Percentage of responses with status code 2xx",
+			"statistic": "1"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://host.docker.internal:4445",
+			"key": "insight.code.5xx",
+			"description": "Percentage of responses with status code 5xx",
+			"statistic": "3"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://host.docker.internal:4445",
+			"key": "insight.endpoint.ctype.application/json",
+			"description": "Percentage of endpoints with content type application/json",
+			"statistic": "79"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://host.docker.internal:4445",
+			"key": "insight.endpoint.ctype.text/html",
+			"description": "Percentage of endpoints with content type text/html",
+			"statistic": "20"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://host.docker.internal:4445",
+			"key": "insight.endpoint.method.DELETE",
+			"description": "Percentage of endpoints with method DELETE",
+			"statistic": "11"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://host.docker.internal:4445",
+			"key": "insight.endpoint.method.GET",
+			"description": "Percentage of endpoints with method GET",
+			"statistic": "50"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://host.docker.internal:4445",
+			"key": "insight.endpoint.method.POST",
+			"description": "Percentage of endpoints with method POST",
+			"statistic": "28"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://host.docker.internal:4445",
+			"key": "insight.endpoint.method.PUT",
+			"description": "Percentage of endpoints with method PUT",
+			"statistic": "8"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://host.docker.internal:4445",
+			"key": "insight.endpoint.total",
+			"description": "Count of total endpoints",
+			"statistic": "67"
+		}
+	],
+	"site":[ 
+		{
+			"@name": "http://host.docker.internal:4445",
+			"@host": "host.docker.internal",
+			"@port": "4445",
+			"@ssl": "false",
+			"alerts": [ 
+				{
+					"pluginid": "10098",
+					"alertRef": "10098",
+					"alert": "Cross-Domain Misconfiguration",
+					"name": "Cross-Domain Misconfiguration",
+					"riskcode": "2",
+					"confidence": "2",
+					"riskdesc": "Medium (Medium)",
+					"desc": "<p>Web browser data loading may be possible, due to a Cross Origin Resource Sharing (CORS) misconfiguration on the web server.</p>",
+					"instances":[ 
+						{
+							"id": "57",
+							"uri": "http://host.docker.internal:4445/usuarios/10",
+							"nodeName": "http:\/\/host.docker.internal:4445\/usuarios\/10",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "Access-Control-Allow-Origin: *",
+							"otherinfo": "The CORS misconfiguration on the web server permits cross-domain read requests from arbitrary third party domains, using unauthenticated APIs on this domain. Web browser implementations do not permit arbitrary third parties to read the response from authenticated APIs, however. This reduces the risk somewhat. This misconfiguration could be used by an attacker to access data that is available in an unauthenticated manner, but which uses some other form of security, such as IP address white-listing."
+						},
+						{
+							"id": "24",
+							"uri": "http://host.docker.internal:4445/examenes/10",
+							"nodeName": "http:\/\/host.docker.internal:4445\/examenes\/10",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "Access-Control-Allow-Origin: *",
+							"otherinfo": "The CORS misconfiguration on the web server permits cross-domain read requests from arbitrary third party domains, using unauthenticated APIs on this domain. Web browser implementations do not permit arbitrary third parties to read the response from authenticated APIs, however. This reduces the risk somewhat. This misconfiguration could be used by an attacker to access data that is available in an unauthenticated manner, but which uses some other form of security, such as IP address white-listing."
+						},
+						{
+							"id": "56",
+							"uri": "http://host.docker.internal:4445/pacientes",
+							"nodeName": "http:\/\/host.docker.internal:4445\/pacientes",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "Access-Control-Allow-Origin: *",
+							"otherinfo": "The CORS misconfiguration on the web server permits cross-domain read requests from arbitrary third party domains, using unauthenticated APIs on this domain. Web browser implementations do not permit arbitrary third parties to read the response from authenticated APIs, however. This reduces the risk somewhat. This misconfiguration could be used by an attacker to access data that is available in an unauthenticated manner, but which uses some other form of security, such as IP address white-listing."
+						},
+						{
+							"id": "51",
+							"uri": "http://host.docker.internal:4445/usuarios",
+							"nodeName": "http:\/\/host.docker.internal:4445\/usuarios",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "Access-Control-Allow-Origin: *",
+							"otherinfo": "The CORS misconfiguration on the web server permits cross-domain read requests from arbitrary third party domains, using unauthenticated APIs on this domain. Web browser implementations do not permit arbitrary third parties to read the response from authenticated APIs, however. This reduces the risk somewhat. This misconfiguration could be used by an attacker to access data that is available in an unauthenticated manner, but which uses some other form of security, such as IP address white-listing."
+						},
+						{
+							"id": "53",
+							"uri": "http://host.docker.internal:4445/pacientes",
+							"nodeName": "http:\/\/host.docker.internal:4445\/pacientes ()({rut,primer_nombre,apellido_paterno,apellido_materno,fecha_nacimiento,sexo,nacionalidad,estado_civil,email,telefono,direccion,contacto_emergencia_nombre,contacto_emergencia_telefono,contacto_emergencia_relacion,tipo_prevision,tiene_convenio,grupo_sanguineo,alergias,enfermedades_cronicas,discapacidades,observaciones_medicas_generales,usuario_id})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "Access-Control-Allow-Origin: *",
+							"otherinfo": "The CORS misconfiguration on the web server permits cross-domain read requests from arbitrary third party domains, using unauthenticated APIs on this domain. Web browser implementations do not permit arbitrary third parties to read the response from authenticated APIs, however. This reduces the risk somewhat. This misconfiguration could be used by an attacker to access data that is available in an unauthenticated manner, but which uses some other form of security, such as IP address white-listing."
+						}
+					],
+					"count": "5",
+					"systemic": true,
+					"solution": "<p>Ensure that sensitive data is not available in an unauthenticated manner (using IP address white-listing, for instance).</p><p>Configure the \"Access-Control-Allow-Origin\" HTTP header to a more restrictive set of domains, or remove all CORS headers entirely, to allow the web browser to enforce the Same Origin Policy (SOP) in a more restrictive manner.</p>",
+					"otherinfo": "<p>The CORS misconfiguration on the web server permits cross-domain read requests from arbitrary third party domains, using unauthenticated APIs on this domain. Web browser implementations do not permit arbitrary third parties to read the response from authenticated APIs, however. This reduces the risk somewhat. This misconfiguration could be used by an attacker to access data that is available in an unauthenticated manner, but which uses some other form of security, such as IP address white-listing.</p>",
+					"reference": "<p>https://vulncat.fortify.com/en/detail?category=HTML5&subcategory=Overly%20Permissive%20CORS%20Policy</p>",
+					"cweid": "264",
+					"wascid": "14",
+					"sourceid": "11"
+				},
+				{
+					"pluginid": "100000",
+					"alertRef": "100000-2",
+					"alert": "A Server Error response code was returned by the server",
+					"name": "A Server Error response code was returned by the server",
+					"riskcode": "1",
+					"confidence": "3",
+					"riskdesc": "Low (High)",
+					"desc": "<p>A response code of 500 was returned by the server.</p><p>This may indicate that the application is failing to handle unexpected input correctly.</p><p>Raised by the 'Alert on HTTP Response Code Error' script</p>",
+					"instances":[ 
+						{
+							"id": "88",
+							"uri": "http://host.docker.internal:4445/documentos/examen",
+							"nodeName": "http:\/\/host.docker.internal:4445\/documentos\/examen",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "500",
+							"otherinfo": ""
+						},
+						{
+							"id": "2833",
+							"uri": "http://host.docker.internal:4445/documentos/examen/",
+							"nodeName": "http:\/\/host.docker.internal:4445\/documentos\/examen\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "500",
+							"otherinfo": ""
+						},
+						{
+							"id": "109",
+							"uri": "http://host.docker.internal:4445/examenes/paciente",
+							"nodeName": "http:\/\/host.docker.internal:4445\/examenes\/paciente",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "500",
+							"otherinfo": ""
+						},
+						{
+							"id": "2837",
+							"uri": "http://host.docker.internal:4445/examenes/paciente/",
+							"nodeName": "http:\/\/host.docker.internal:4445\/examenes\/paciente\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "500",
+							"otherinfo": ""
+						},
+						{
+							"id": "8",
+							"uri": "http://host.docker.internal:4445/examenes",
+							"nodeName": "http:\/\/host.docker.internal:4445\/examenes ()({tipo_examen_medico_id,paciente_id,diagnosis,tratamiento,observaciones,notas})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "500",
+							"otherinfo": ""
+						},
+						{
+							"id": "2831",
+							"uri": "http://host.docker.internal:4445/examenes/",
+							"nodeName": "http:\/\/host.docker.internal:4445\/examenes\/ ()({tipo_examen_medico_id,paciente_id,diagnosis,tratamiento,observaciones,notas})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "500",
+							"otherinfo": ""
+						}
+					],
+					"count": "6",
+					"systemic": false,
+					"solution": "",
+					"otherinfo": "",
+					"reference": "",
+					"cweid": "388",
+					"wascid": "20",
+					"sourceid": "94"
+				},
+				{
+					"pluginid": "90022",
+					"alertRef": "90022",
+					"alert": "Application Error Disclosure",
+					"name": "Application Error Disclosure",
+					"riskcode": "1",
+					"confidence": "2",
+					"riskdesc": "Low (Medium)",
+					"desc": "<p>This page contains an error/warning message that may disclose sensitive information like the location of the file that produced the unhandled exception. This information can be used to launch further attacks against the web application. The alert could be a false positive if the error message is found inside a documentation page.</p>",
+					"instances":[ 
+						{
+							"id": "81",
+							"uri": "http://host.docker.internal:4445/examenes",
+							"nodeName": "http:\/\/host.docker.internal:4445\/examenes ()({tipo_examen_medico_id,paciente_id,diagnosis,tratamiento,observaciones,notas})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "HTTP/1.1 500 Internal Server Error",
+							"otherinfo": ""
+						}
+					],
+					"count": "1",
+					"systemic": false,
+					"solution": "<p>Review the source code of this page. Implement custom error pages. Consider implementing a mechanism to provide a unique error reference/identifier to the client (browser) while logging the details on the server side and not exposing them to the user.</p>",
+					"otherinfo": "",
+					"reference": "",
+					"cweid": "550",
+					"wascid": "13",
+					"sourceid": "19"
+				},
+				{
+					"pluginid": "10037",
+					"alertRef": "10037",
+					"alert": "Server Leaks Information via \"X-Powered-By\" HTTP Response Header Field(s)",
+					"name": "Server Leaks Information via \"X-Powered-By\" HTTP Response Header Field(s)",
+					"riskcode": "1",
+					"confidence": "2",
+					"riskdesc": "Low (Medium)",
+					"desc": "<p>The web/application server is leaking information via one or more \"X-Powered-By\" HTTP response headers. Access to such information may facilitate attackers identifying other frameworks/components your web application is reliant upon and the vulnerabilities such components may be subject to.</p>",
+					"instances":[ 
+						{
+							"id": "60",
+							"uri": "http://host.docker.internal:4445/usuarios/10",
+							"nodeName": "http:\/\/host.docker.internal:4445\/usuarios\/10",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "X-Powered-By: Express",
+							"otherinfo": ""
+						},
+						{
+							"id": "33",
+							"uri": "http://host.docker.internal:4445/examenes/10",
+							"nodeName": "http:\/\/host.docker.internal:4445\/examenes\/10",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "X-Powered-By: Express",
+							"otherinfo": ""
+						},
+						{
+							"id": "54",
+							"uri": "http://host.docker.internal:4445/usuarios",
+							"nodeName": "http:\/\/host.docker.internal:4445\/usuarios",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "X-Powered-By: Express",
+							"otherinfo": ""
+						},
+						{
+							"id": "63",
+							"uri": "http://host.docker.internal:4445/usuarios/10",
+							"nodeName": "http:\/\/host.docker.internal:4445\/usuarios\/10",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "X-Powered-By: Express",
+							"otherinfo": ""
+						},
+						{
+							"id": "59",
+							"uri": "http://host.docker.internal:4445/pacientes",
+							"nodeName": "http:\/\/host.docker.internal:4445\/pacientes ()({rut,primer_nombre,apellido_paterno,apellido_materno,fecha_nacimiento,sexo,nacionalidad,estado_civil,email,telefono,direccion,contacto_emergencia_nombre,contacto_emergencia_telefono,contacto_emergencia_relacion,tipo_prevision,tiene_convenio,grupo_sanguineo,alergias,enfermedades_cronicas,discapacidades,observaciones_medicas_generales,usuario_id})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "X-Powered-By: Express",
+							"otherinfo": ""
+						}
+					],
+					"count": "5",
+					"systemic": true,
+					"solution": "<p>Ensure that your web server, application server, load balancer, etc. is configured to suppress \"X-Powered-By\" headers.</p>",
+					"otherinfo": "",
+					"reference": "<p>https://owasp.org/www-project-web-security-testing-guide/v42/4-Web_Application_Security_Testing/01-Information_Gathering/08-Fingerprint_Web_Application_Framework</p><p>https://www.troyhunt.com/shhh-dont-let-your-response-headers/</p>",
+					"cweid": "497",
+					"wascid": "13",
+					"sourceid": "11"
+				},
+				{
+					"pluginid": "100001",
+					"alertRef": "100001",
+					"alert": "Unexpected Content-Type was returned",
+					"name": "Unexpected Content-Type was returned",
+					"riskcode": "1",
+					"confidence": "3",
+					"riskdesc": "Low (High)",
+					"desc": "<p>A Content-Type of text/html was returned by the server.</p><p>This is not one of the types expected to be returned by an API.</p><p>Raised by the 'Alert on Unexpected Content Types' script</p>",
+					"instances":[ 
+						{
+							"id": "16",
+							"uri": "http://host.docker.internal:4445/6387998746766035931",
+							"nodeName": "http:\/\/host.docker.internal:4445\/6387998746766035931",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "text/html",
+							"otherinfo": ""
+						},
+						{
+							"id": "40",
+							"uri": "http://host.docker.internal:4445/autenticacion",
+							"nodeName": "http:\/\/host.docker.internal:4445\/autenticacion",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "text/html",
+							"otherinfo": ""
+						},
+						{
+							"id": "2820",
+							"uri": "http://host.docker.internal:4445/autenticacion/",
+							"nodeName": "http:\/\/host.docker.internal:4445\/autenticacion\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "text/html",
+							"otherinfo": ""
+						},
+						{
+							"id": "18",
+							"uri": "http://host.docker.internal:4445/autenticacion/2000929306667813285",
+							"nodeName": "http:\/\/host.docker.internal:4445\/autenticacion\/2000929306667813285",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "text/html",
+							"otherinfo": ""
+						},
+						{
+							"id": "3110",
+							"uri": "http://host.docker.internal:4445/autenticacion/actuator/health",
+							"nodeName": "http:\/\/host.docker.internal:4445\/autenticacion\/actuator\/health",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "text/html",
+							"otherinfo": ""
+						},
+						{
+							"id": "67",
+							"uri": "http://host.docker.internal:4445/documentos",
+							"nodeName": "http:\/\/host.docker.internal:4445\/documentos",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "text/html",
+							"otherinfo": ""
+						},
+						{
+							"id": "2822",
+							"uri": "http://host.docker.internal:4445/documentos/",
+							"nodeName": "http:\/\/host.docker.internal:4445\/documentos\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "text/html",
+							"otherinfo": ""
+						},
+						{
+							"id": "1909",
+							"uri": "http://host.docker.internal:4445/computeMetadata/v1/",
+							"nodeName": "http:\/\/host.docker.internal:4445\/computeMetadata\/v1\/ ()({nombre_usuario,password})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "text/html",
+							"otherinfo": ""
+						},
+						{
+							"id": "1883",
+							"uri": "http://host.docker.internal:4445/latest/meta-data/",
+							"nodeName": "http:\/\/host.docker.internal:4445\/latest\/meta-data\/ ()({nombre_usuario,password})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "text/html",
+							"otherinfo": ""
+						},
+						{
+							"id": "2002",
+							"uri": "http://host.docker.internal:4445/metadata/instance",
+							"nodeName": "http:\/\/host.docker.internal:4445\/metadata\/instance ()({nombre_usuario,password})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "text/html",
+							"otherinfo": ""
+						},
+						{
+							"id": "2013",
+							"uri": "http://host.docker.internal:4445/metadata/v1",
+							"nodeName": "http:\/\/host.docker.internal:4445\/metadata\/v1 ()({nombre_usuario,password})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "text/html",
+							"otherinfo": ""
+						},
+						{
+							"id": "1927",
+							"uri": "http://host.docker.internal:4445/opc/v1/instance/",
+							"nodeName": "http:\/\/host.docker.internal:4445\/opc\/v1\/instance\/ ()({nombre_usuario,password})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "text/html",
+							"otherinfo": ""
+						},
+						{
+							"id": "1953",
+							"uri": "http://host.docker.internal:4445/opc/v2/instance/",
+							"nodeName": "http:\/\/host.docker.internal:4445\/opc\/v2\/instance\/ ()({nombre_usuario,password})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "text/html",
+							"otherinfo": ""
+						},
+						{
+							"id": "2024",
+							"uri": "http://host.docker.internal:4445/openstack/latest/meta_data.json",
+							"nodeName": "http:\/\/host.docker.internal:4445\/openstack\/latest\/meta_data.json ()({nombre_usuario,password})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "text/html",
+							"otherinfo": ""
+						}
+					],
+					"count": "14",
+					"systemic": false,
+					"solution": "",
+					"otherinfo": "",
+					"reference": "",
+					"cweid": "-1",
+					"wascid": "-1",
+					"sourceid": "37"
+				},
+				{
+					"pluginid": "10021",
+					"alertRef": "10021",
+					"alert": "X-Content-Type-Options Header Missing",
+					"name": "X-Content-Type-Options Header Missing",
+					"riskcode": "1",
+					"confidence": "2",
+					"riskdesc": "Low (Medium)",
+					"desc": "<p>The Anti-MIME-Sniffing header X-Content-Type-Options was not set to 'nosniff'. This allows older versions of Internet Explorer and Chrome to perform MIME-sniffing on the response body, potentially causing the response body to be interpreted and displayed as a content type other than the declared content type. Current (early 2014) and legacy versions of Firefox will use the declared content type (if one is set), rather than performing MIME-sniffing.</p>",
+					"instances":[ 
+						{
+							"id": "76",
+							"uri": "http://host.docker.internal:4445/pacientes/10",
+							"nodeName": "http:\/\/host.docker.internal:4445\/pacientes\/10",
+							"method": "DELETE",
+							"param": "x-content-type-options",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "This issue still applies to error type pages (401, 403, 500, etc.) as those pages are often still affected by injection issues, in which case there is still concern for browsers sniffing pages away from their actual content type.\nAt \"High\" threshold this scan rule will not alert on client or server error responses."
+						},
+						{
+							"id": "96",
+							"uri": "http://host.docker.internal:4445/examenes",
+							"nodeName": "http:\/\/host.docker.internal:4445\/examenes",
+							"method": "GET",
+							"param": "x-content-type-options",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "This issue still applies to error type pages (401, 403, 500, etc.) as those pages are often still affected by injection issues, in which case there is still concern for browsers sniffing pages away from their actual content type.\nAt \"High\" threshold this scan rule will not alert on client or server error responses."
+						},
+						{
+							"id": "66",
+							"uri": "http://host.docker.internal:4445/pacientes",
+							"nodeName": "http:\/\/host.docker.internal:4445\/pacientes",
+							"method": "GET",
+							"param": "x-content-type-options",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "This issue still applies to error type pages (401, 403, 500, etc.) as those pages are often still affected by injection issues, in which case there is still concern for browsers sniffing pages away from their actual content type.\nAt \"High\" threshold this scan rule will not alert on client or server error responses."
+						},
+						{
+							"id": "100",
+							"uri": "http://host.docker.internal:4445/pacientes/10",
+							"nodeName": "http:\/\/host.docker.internal:4445\/pacientes\/10",
+							"method": "GET",
+							"param": "x-content-type-options",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "This issue still applies to error type pages (401, 403, 500, etc.) as those pages are often still affected by injection issues, in which case there is still concern for browsers sniffing pages away from their actual content type.\nAt \"High\" threshold this scan rule will not alert on client or server error responses."
+						},
+						{
+							"id": "52",
+							"uri": "http://host.docker.internal:4445/usuarios",
+							"nodeName": "http:\/\/host.docker.internal:4445\/usuarios",
+							"method": "GET",
+							"param": "x-content-type-options",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "This issue still applies to error type pages (401, 403, 500, etc.) as those pages are often still affected by injection issues, in which case there is still concern for browsers sniffing pages away from their actual content type.\nAt \"High\" threshold this scan rule will not alert on client or server error responses."
+						}
+					],
+					"count": "5",
+					"systemic": true,
+					"solution": "<p>Ensure that the application/web server sets the Content-Type header appropriately, and that it sets the X-Content-Type-Options header to 'nosniff' for all web pages.</p><p>If possible, ensure that the end user uses a standards-compliant and modern web browser that does not perform MIME-sniffing at all, or that can be directed by the web application/web server to not perform MIME-sniffing.</p>",
+					"otherinfo": "<p>This issue still applies to error type pages (401, 403, 500, etc.) as those pages are often still affected by injection issues, in which case there is still concern for browsers sniffing pages away from their actual content type.</p><p>At \"High\" threshold this scan rule will not alert on client or server error responses.</p>",
+					"reference": "<p>https://learn.microsoft.com/en-us/previous-versions/windows/internet-explorer/ie-developer/compatibility/gg622941(v=vs.85)</p><p>https://owasp.org/www-community/Security_Headers</p>",
+					"cweid": "693",
+					"wascid": "15",
+					"sourceid": "17"
+				},
+				{
+					"pluginid": "100000",
+					"alertRef": "100000-1",
+					"alert": "A Client Error response code was returned by the server",
+					"name": "A Client Error response code was returned by the server",
+					"riskcode": "0",
+					"confidence": "3",
+					"riskdesc": "Informational (High)",
+					"desc": "<p>A response code of 404 was returned by the server.</p><p>This may indicate that the application is failing to handle unexpected input correctly.</p><p>Raised by the 'Alert on HTTP Response Code Error' script</p>",
+					"instances":[ 
+						{
+							"id": "14",
+							"uri": "http://host.docker.internal:4445/documentos/10",
+							"nodeName": "http:\/\/host.docker.internal:4445\/documentos\/10",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "2826",
+							"uri": "http://host.docker.internal:4445/documentos/10/",
+							"nodeName": "http:\/\/host.docker.internal:4445\/documentos\/10\/",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "11",
+							"uri": "http://host.docker.internal:4445/examenes/10",
+							"nodeName": "http:\/\/host.docker.internal:4445\/examenes\/10",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "2827",
+							"uri": "http://host.docker.internal:4445/examenes/10/",
+							"nodeName": "http:\/\/host.docker.internal:4445\/examenes\/10\/",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "2829",
+							"uri": "http://host.docker.internal:4445/pacientes/10/",
+							"nodeName": "http:\/\/host.docker.internal:4445\/pacientes\/10\/",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "5",
+							"uri": "http://host.docker.internal:4445/usuarios/10",
+							"nodeName": "http:\/\/host.docker.internal:4445\/usuarios\/10",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "2825",
+							"uri": "http://host.docker.internal:4445/usuarios/10/",
+							"nodeName": "http:\/\/host.docker.internal:4445\/usuarios\/10\/",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "15",
+							"uri": "http://host.docker.internal:4445/6387998746766035931",
+							"nodeName": "http:\/\/host.docker.internal:4445\/6387998746766035931",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "39",
+							"uri": "http://host.docker.internal:4445/autenticacion",
+							"nodeName": "http:\/\/host.docker.internal:4445\/autenticacion",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "2819",
+							"uri": "http://host.docker.internal:4445/autenticacion/",
+							"nodeName": "http:\/\/host.docker.internal:4445\/autenticacion\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "17",
+							"uri": "http://host.docker.internal:4445/autenticacion/2000929306667813285",
+							"nodeName": "http:\/\/host.docker.internal:4445\/autenticacion\/2000929306667813285",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "3109",
+							"uri": "http://host.docker.internal:4445/autenticacion/actuator/health",
+							"nodeName": "http:\/\/host.docker.internal:4445\/autenticacion\/actuator\/health",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "65",
+							"uri": "http://host.docker.internal:4445/documentos",
+							"nodeName": "http:\/\/host.docker.internal:4445\/documentos",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "2821",
+							"uri": "http://host.docker.internal:4445/documentos/",
+							"nodeName": "http:\/\/host.docker.internal:4445\/documentos\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "13",
+							"uri": "http://host.docker.internal:4445/documentos/10",
+							"nodeName": "http:\/\/host.docker.internal:4445\/documentos\/10",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "2832",
+							"uri": "http://host.docker.internal:4445/documentos/10/",
+							"nodeName": "http:\/\/host.docker.internal:4445\/documentos\/10\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "19",
+							"uri": "http://host.docker.internal:4445/documentos/2705147690439322714",
+							"nodeName": "http:\/\/host.docker.internal:4445\/documentos\/2705147690439322714",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "9",
+							"uri": "http://host.docker.internal:4445/examenes/10",
+							"nodeName": "http:\/\/host.docker.internal:4445\/examenes\/10",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "2835",
+							"uri": "http://host.docker.internal:4445/examenes/10/",
+							"nodeName": "http:\/\/host.docker.internal:4445\/examenes\/10\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "20",
+							"uri": "http://host.docker.internal:4445/examenes/995726116152247813",
+							"nodeName": "http:\/\/host.docker.internal:4445\/examenes\/995726116152247813",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "2836",
+							"uri": "http://host.docker.internal:4445/pacientes/10/",
+							"nodeName": "http:\/\/host.docker.internal:4445\/pacientes\/10\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "21",
+							"uri": "http://host.docker.internal:4445/pacientes/3795593698078718658",
+							"nodeName": "http:\/\/host.docker.internal:4445\/pacientes\/3795593698078718658",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "22",
+							"uri": "http://host.docker.internal:4445/tipo-examen/3092480795168962263",
+							"nodeName": "http:\/\/host.docker.internal:4445\/tipo-examen\/3092480795168962263",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "3",
+							"uri": "http://host.docker.internal:4445/usuarios/10",
+							"nodeName": "http:\/\/host.docker.internal:4445\/usuarios\/10",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "2838",
+							"uri": "http://host.docker.internal:4445/usuarios/10/",
+							"nodeName": "http:\/\/host.docker.internal:4445\/usuarios\/10\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "23",
+							"uri": "http://host.docker.internal:4445/usuarios/2977586334290466847",
+							"nodeName": "http:\/\/host.docker.internal:4445\/usuarios\/2977586334290466847",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "759",
+							"uri": "http://host.docker.internal:4445/autenticacion/login",
+							"nodeName": "http:\/\/host.docker.internal:4445\/autenticacion\/login ()({nombre_usuario,password})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "0",
+							"uri": "http://host.docker.internal:4445/autenticacion/login",
+							"nodeName": "http:\/\/host.docker.internal:4445\/autenticacion\/login ()({nombre_usuario,password})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "2823",
+							"uri": "http://host.docker.internal:4445/autenticacion/login/",
+							"nodeName": "http:\/\/host.docker.internal:4445\/autenticacion\/login\/ ()({nombre_usuario,password})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "1",
+							"uri": "http://host.docker.internal:4445/autenticacion/registro",
+							"nodeName": "http:\/\/host.docker.internal:4445\/autenticacion\/registro ()({nombre_usuario,password,correo,rut})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "2810",
+							"uri": "http://host.docker.internal:4445/autenticacion/registro/",
+							"nodeName": "http:\/\/host.docker.internal:4445\/autenticacion\/registro\/ ()({nombre_usuario,password,correo,rut})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "1908",
+							"uri": "http://host.docker.internal:4445/computeMetadata/v1/",
+							"nodeName": "http:\/\/host.docker.internal:4445\/computeMetadata\/v1\/ ()({nombre_usuario,password})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "12",
+							"uri": "http://host.docker.internal:4445/documentos",
+							"nodeName": "http:\/\/host.docker.internal:4445\/documentos ()(multipart:examen_medico_id,paciente_id,documentos)",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "2824",
+							"uri": "http://host.docker.internal:4445/documentos/",
+							"nodeName": "http:\/\/host.docker.internal:4445\/documentos\/ ()(multipart:examen_medico_id,paciente_id,documentos)",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "30",
+							"uri": "http://host.docker.internal:4445/examenes",
+							"nodeName": "http:\/\/host.docker.internal:4445\/examenes ()({tipo_examen_medico_id,paciente_id,diagnosis,tratamiento,observaciones,notas})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "1882",
+							"uri": "http://host.docker.internal:4445/latest/meta-data/",
+							"nodeName": "http:\/\/host.docker.internal:4445\/latest\/meta-data\/ ()({nombre_usuario,password})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "2001",
+							"uri": "http://host.docker.internal:4445/metadata/instance",
+							"nodeName": "http:\/\/host.docker.internal:4445\/metadata\/instance ()({nombre_usuario,password})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "2012",
+							"uri": "http://host.docker.internal:4445/metadata/v1",
+							"nodeName": "http:\/\/host.docker.internal:4445\/metadata\/v1 ()({nombre_usuario,password})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "1926",
+							"uri": "http://host.docker.internal:4445/opc/v1/instance/",
+							"nodeName": "http:\/\/host.docker.internal:4445\/opc\/v1\/instance\/ ()({nombre_usuario,password})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "1952",
+							"uri": "http://host.docker.internal:4445/opc/v2/instance/",
+							"nodeName": "http:\/\/host.docker.internal:4445\/opc\/v2\/instance\/ ()({nombre_usuario,password})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "2023",
+							"uri": "http://host.docker.internal:4445/openstack/latest/meta_data.json",
+							"nodeName": "http:\/\/host.docker.internal:4445\/openstack\/latest\/meta_data.json ()({nombre_usuario,password})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "6",
+							"uri": "http://host.docker.internal:4445/pacientes",
+							"nodeName": "http:\/\/host.docker.internal:4445\/pacientes ()({rut,primer_nombre,apellido_paterno,apellido_materno,fecha_nacimiento,sexo,nacionalidad,estado_civil,email,telefono,direccion,contacto_emergencia_nombre,contacto_emergencia_telefono,contacto_emergencia_relacion,tipo_prevision,tiene_convenio,grupo_sanguineo,alergias,enfermedades_cronicas,discapacidades,observaciones_medicas_generales,usuario_id})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "2813",
+							"uri": "http://host.docker.internal:4445/pacientes/",
+							"nodeName": "http:\/\/host.docker.internal:4445\/pacientes\/ ()({rut,primer_nombre,apellido_paterno,apellido_materno,fecha_nacimiento,sexo,nacionalidad,estado_civil,email,telefono,direccion,contacto_emergencia_nombre,contacto_emergencia_telefono,contacto_emergencia_relacion,tipo_prevision,tiene_convenio,grupo_sanguineo,alergias,enfermedades_cronicas,discapacidades,observaciones_medicas_generales,usuario_id})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "2",
+							"uri": "http://host.docker.internal:4445/usuarios",
+							"nodeName": "http:\/\/host.docker.internal:4445\/usuarios ()({nombre_usuario,correo,contrasena_hash,rol_id})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "2814",
+							"uri": "http://host.docker.internal:4445/usuarios/",
+							"nodeName": "http:\/\/host.docker.internal:4445\/usuarios\/ ()({nombre_usuario,correo,contrasena_hash,rol_id})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "27",
+							"uri": "http://host.docker.internal:4445/examenes/10",
+							"nodeName": "http:\/\/host.docker.internal:4445\/examenes\/10 ()({tipo_examen_medico_id,paciente_id,diagnosis,tratamiento,observaciones,notas})",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "10",
+							"uri": "http://host.docker.internal:4445/examenes/10",
+							"nodeName": "http:\/\/host.docker.internal:4445\/examenes\/10 ()({tipo_examen_medico_id,paciente_id,diagnosis,tratamiento,observaciones,notas})",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "2828",
+							"uri": "http://host.docker.internal:4445/examenes/10/",
+							"nodeName": "http:\/\/host.docker.internal:4445\/examenes\/10\/ ()({tipo_examen_medico_id,paciente_id,diagnosis,tratamiento,observaciones,notas})",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "7",
+							"uri": "http://host.docker.internal:4445/pacientes/10",
+							"nodeName": "http:\/\/host.docker.internal:4445\/pacientes\/10 ()({rut,primer_nombre,apellido_paterno,apellido_materno,fecha_nacimiento,sexo,nacionalidad,estado_civil,email,telefono,direccion,contacto_emergencia_nombre,contacto_emergencia_telefono,contacto_emergencia_relacion,tipo_prevision,tiene_convenio,grupo_sanguineo,alergias,enfermedades_cronicas,discapacidades,observaciones_medicas_generales,usuario_id})",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "2811",
+							"uri": "http://host.docker.internal:4445/pacientes/10/",
+							"nodeName": "http:\/\/host.docker.internal:4445\/pacientes\/10\/ ()({rut,primer_nombre,apellido_paterno,apellido_materno,fecha_nacimiento,sexo,nacionalidad,estado_civil,email,telefono,direccion,contacto_emergencia_nombre,contacto_emergencia_telefono,contacto_emergencia_relacion,tipo_prevision,tiene_convenio,grupo_sanguineo,alergias,enfermedades_cronicas,discapacidades,observaciones_medicas_generales,usuario_id})",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "4",
+							"uri": "http://host.docker.internal:4445/usuarios/10",
+							"nodeName": "http:\/\/host.docker.internal:4445\/usuarios\/10 ()({nombre_usuario,contrasena_hash,correo,rol_id})",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "2812",
+							"uri": "http://host.docker.internal:4445/usuarios/10/",
+							"nodeName": "http:\/\/host.docker.internal:4445\/usuarios\/10\/ ()({nombre_usuario,contrasena_hash,correo,rol_id})",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						}
+					],
+					"count": "52",
+					"systemic": false,
+					"solution": "",
+					"otherinfo": "",
+					"reference": "",
+					"cweid": "388",
+					"wascid": "20",
+					"sourceid": "31"
+				}
+			]
+		}
+	],
+	"sequences":[
+	]
+
+}

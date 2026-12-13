@@ -1,0 +1,502 @@
+[
+  {
+    "operacion": "GET /usuarios",
+    "celdas": {
+      "anonimo": {
+        "http": 401,
+        "esperado": "denegar",
+        "ok": true
+      },
+      "paciente": {
+        "http": 403,
+        "esperado": "denegar",
+        "ok": true
+      },
+      "medico": {
+        "http": 403,
+        "esperado": "denegar",
+        "ok": true
+      },
+      "admin": {
+        "http": 200,
+        "esperado": "permitir",
+        "ok": true
+      }
+    }
+  },
+  {
+    "operacion": "POST /usuarios",
+    "celdas": {
+      "anonimo": {
+        "http": 401,
+        "esperado": "denegar",
+        "ok": true
+      },
+      "paciente": {
+        "http": 201,
+        "esperado": "denegar",
+        "ok": false
+      },
+      "medico": {
+        "http": 201,
+        "esperado": "denegar",
+        "ok": false
+      },
+      "admin": {
+        "http": 201,
+        "esperado": "permitir",
+        "ok": true
+      }
+    }
+  },
+  {
+    "operacion": "PUT /usuarios/{id}",
+    "celdas": {
+      "anonimo": {
+        "http": 401,
+        "esperado": "denegar",
+        "ok": true
+      },
+      "paciente": {
+        "http": 403,
+        "esperado": "denegar",
+        "ok": true
+      },
+      "medico": {
+        "http": 403,
+        "esperado": "denegar",
+        "ok": true
+      },
+      "admin": {
+        "http": 200,
+        "esperado": "permitir",
+        "ok": true
+      }
+    }
+  },
+  {
+    "operacion": "DELETE /usuarios/{id}",
+    "celdas": {
+      "anonimo": {
+        "http": 404,
+        "esperado": "denegar",
+        "ok": false
+      },
+      "paciente": {
+        "http": 404,
+        "esperado": "denegar",
+        "ok": false
+      },
+      "medico": {
+        "http": 404,
+        "esperado": "denegar",
+        "ok": false
+      },
+      "admin": {
+        "http": 404,
+        "esperado": "permitir",
+        "ok": true
+      }
+    }
+  },
+  {
+    "operacion": "GET /pacientes/{id}",
+    "celdas": {
+      "anonimo": {
+        "http": 401,
+        "esperado": "denegar",
+        "ok": true
+      },
+      "paciente": {
+        "http": 403,
+        "esperado": "denegar",
+        "ok": true
+      },
+      "medico": {
+        "http": 200,
+        "esperado": "permitir",
+        "ok": true
+      },
+      "admin": {
+        "http": 200,
+        "esperado": "permitir",
+        "ok": true
+      }
+    }
+  },
+  {
+    "operacion": "GET /pacientes/buscar/rut/{rut}",
+    "celdas": {
+      "anonimo": {
+        "http": 401,
+        "esperado": "denegar",
+        "ok": true
+      },
+      "paciente": {
+        "http": 403,
+        "esperado": "denegar",
+        "ok": true
+      },
+      "medico": {
+        "http": 200,
+        "esperado": "permitir",
+        "ok": true
+      },
+      "admin": {
+        "http": 200,
+        "esperado": "permitir",
+        "ok": true
+      }
+    }
+  },
+  {
+    "operacion": "POST /pacientes",
+    "celdas": {
+      "anonimo": {
+        "http": 401,
+        "esperado": "denegar",
+        "ok": true
+      },
+      "paciente": {
+        "http": 403,
+        "esperado": "denegar",
+        "ok": true
+      },
+      "medico": {
+        "http": 201,
+        "esperado": "permitir",
+        "ok": true
+      },
+      "admin": {
+        "http": 201,
+        "esperado": "permitir",
+        "ok": true
+      }
+    }
+  },
+  {
+    "operacion": "PUT /pacientes/{id}",
+    "celdas": {
+      "anonimo": {
+        "http": 401,
+        "esperado": "denegar",
+        "ok": true
+      },
+      "paciente": {
+        "http": 403,
+        "esperado": "denegar",
+        "ok": true
+      },
+      "medico": {
+        "http": 200,
+        "esperado": "permitir",
+        "ok": true
+      },
+      "admin": {
+        "http": 200,
+        "esperado": "permitir",
+        "ok": true
+      }
+    }
+  },
+  {
+    "operacion": "DELETE /pacientes/{id}",
+    "celdas": {
+      "anonimo": {
+        "http": 401,
+        "esperado": "denegar",
+        "ok": true
+      },
+      "paciente": {
+        "http": 403,
+        "esperado": "denegar",
+        "ok": true
+      },
+      "medico": {
+        "http": 403,
+        "esperado": "denegar",
+        "ok": true
+      },
+      "admin": {
+        "http": 404,
+        "esperado": "permitir",
+        "ok": true
+      }
+    }
+  },
+  {
+    "operacion": "GET /examenes/paciente/{id}",
+    "celdas": {
+      "anonimo": {
+        "http": 401,
+        "esperado": "denegar",
+        "ok": true
+      },
+      "paciente": {
+        "http": 403,
+        "esperado": "denegar",
+        "ok": true
+      },
+      "medico": {
+        "http": 200,
+        "esperado": "permitir",
+        "ok": true
+      },
+      "admin": {
+        "http": 200,
+        "esperado": "permitir",
+        "ok": true
+      }
+    }
+  },
+  {
+    "operacion": "POST /examenes",
+    "celdas": {
+      "anonimo": {
+        "http": 401,
+        "esperado": "denegar",
+        "ok": true
+      },
+      "paciente": {
+        "http": 403,
+        "esperado": "denegar",
+        "ok": true
+      },
+      "medico": {
+        "http": 201,
+        "esperado": "permitir",
+        "ok": true
+      },
+      "admin": {
+        "http": 201,
+        "esperado": "permitir",
+        "ok": true
+      }
+    }
+  },
+  {
+    "operacion": "PUT /examenes/{id}",
+    "celdas": {
+      "anonimo": {
+        "http": 401,
+        "esperado": "denegar",
+        "ok": true
+      },
+      "paciente": {
+        "http": 403,
+        "esperado": "denegar",
+        "ok": true
+      },
+      "medico": {
+        "http": 404,
+        "esperado": "permitir",
+        "ok": true
+      },
+      "admin": {
+        "http": 404,
+        "esperado": "permitir",
+        "ok": true
+      }
+    }
+  },
+  {
+    "operacion": "DELETE /examenes/{id}",
+    "celdas": {
+      "anonimo": {
+        "http": 401,
+        "esperado": "denegar",
+        "ok": true
+      },
+      "paciente": {
+        "http": 403,
+        "esperado": "denegar",
+        "ok": true
+      },
+      "medico": {
+        "http": 403,
+        "esperado": "permitir",
+        "ok": false
+      },
+      "admin": {
+        "http": 404,
+        "esperado": "permitir",
+        "ok": true
+      }
+    }
+  },
+  {
+    "operacion": "GET /documentos/{id}",
+    "celdas": {
+      "anonimo": {
+        "http": 401,
+        "esperado": "denegar",
+        "ok": true
+      },
+      "paciente": {
+        "http": 403,
+        "esperado": "denegar",
+        "ok": true
+      },
+      "medico": {
+        "http": 200,
+        "esperado": "permitir",
+        "ok": true
+      },
+      "admin": {
+        "http": 200,
+        "esperado": "permitir",
+        "ok": true
+      }
+    }
+  },
+  {
+    "operacion": "DELETE /documentos/{id}",
+    "celdas": {
+      "anonimo": {
+        "http": 401,
+        "esperado": "denegar",
+        "ok": true
+      },
+      "paciente": {
+        "http": 403,
+        "esperado": "denegar",
+        "ok": true
+      },
+      "medico": {
+        "http": 403,
+        "esperado": "permitir",
+        "ok": false
+      },
+      "admin": {
+        "http": 404,
+        "esperado": "permitir",
+        "ok": true
+      }
+    }
+  },
+  {
+    "operacion": "GET /auditoria",
+    "celdas": {
+      "anonimo": {
+        "http": 401,
+        "esperado": "denegar",
+        "ok": true
+      },
+      "paciente": {
+        "http": 403,
+        "esperado": "denegar",
+        "ok": true
+      },
+      "medico": {
+        "http": 403,
+        "esperado": "denegar",
+        "ok": true
+      },
+      "admin": {
+        "http": 200,
+        "esperado": "permitir",
+        "ok": true
+      }
+    }
+  },
+  {
+    "operacion": "POST /auditoria",
+    "celdas": {
+      "anonimo": {
+        "http": 401,
+        "esperado": "denegar",
+        "ok": true
+      },
+      "paciente": {
+        "http": 201,
+        "esperado": "denegar",
+        "ok": false
+      },
+      "medico": {
+        "http": 201,
+        "esperado": "denegar",
+        "ok": false
+      },
+      "admin": {
+        "http": 201,
+        "esperado": "denegar",
+        "ok": false
+      }
+    }
+  },
+  {
+    "operacion": "POST /roles",
+    "celdas": {
+      "anonimo": {
+        "http": 201,
+        "esperado": "denegar",
+        "ok": false
+      },
+      "paciente": {
+        "http": 500,
+        "esperado": "denegar",
+        "ok": false
+      },
+      "medico": {
+        "http": 500,
+        "esperado": "denegar",
+        "ok": false
+      },
+      "admin": {
+        "http": 500,
+        "esperado": "permitir",
+        "ok": true
+      }
+    }
+  },
+  {
+    "operacion": "PUT /roles/{id}",
+    "celdas": {
+      "anonimo": {
+        "http": 404,
+        "esperado": "denegar",
+        "ok": false
+      },
+      "paciente": {
+        "http": 404,
+        "esperado": "denegar",
+        "ok": false
+      },
+      "medico": {
+        "http": 404,
+        "esperado": "denegar",
+        "ok": false
+      },
+      "admin": {
+        "http": 404,
+        "esperado": "permitir",
+        "ok": true
+      }
+    }
+  },
+  {
+    "operacion": "DELETE /roles/{id}",
+    "celdas": {
+      "anonimo": {
+        "http": 404,
+        "esperado": "denegar",
+        "ok": false
+      },
+      "paciente": {
+        "http": 404,
+        "esperado": "denegar",
+        "ok": false
+      },
+      "medico": {
+        "http": 404,
+        "esperado": "denegar",
+        "ok": false
+      },
+      "admin": {
+        "http": 404,
+        "esperado": "permitir",
+        "ok": true
+      }
+    }
+  }
+]

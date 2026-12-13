@@ -1,0 +1,60 @@
+# Propuesta de pipeline DevSecOps para Cuidarte+ (no se ha ejecutado en GitHub: requiere publicar el repositorio).
+# Activación: copiar a .github/workflows/qa.yml. Fijar cada acción por SHA antes de usarla en producción.
+name: QA Cuidarte+
+on:
+  pull_request:
+  push: { branches: [main] }
+  schedule: [{ cron: "0 6 * * 1" }] # revisión semanal de dependencias
+permissions: { contents: read }
+
+jobs:
+  estatico: # Puerta 1: secretos, SAST, SCA y lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Secretos (Gitleaks)
+        run: docker run --rm -v "$PWD:/src" zricethezav/gitleaks git /src --redact
+      - name: SAST (Semgrep + reglas propias)
+        run: docker run --rm -v "$PWD:/src" semgrep/semgrep semgrep scan --error --severity ERROR --config p/javascript --config p/owasp-top-ten --config /src/QA/static/semgrep-cuidarte.yml /src/BACKEND/src /src/FRONTEND/src
+      - name: Dependencias (npm audit)
+        run: for d in BACKEND FRONTEND; do (cd $d && npm audit --package-lock-only --omit=dev --audit-level=high) || exit 1; done
+      - name: Lint
+        run: cd FRONTEND && npm ci && npx eslint .
+
+  imagenes: # Puerta 2: construcción, SBOM y escaneo de contenedores
+    needs: estatico
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t cuidarte-api BACKEND && docker build -t cuidarte-web FRONTEND
+      - name: SBOM y vulnerabilidades (Trivy)
+        run: |
+          for i in api web; do
+            docker run --rm -v /var/run/docker.sock:/var/run/docker.sock -v "$PWD:/out" aquasec/trivy image --format cyclonedx -o /out/sbom-$i.json cuidarte-$i
+            docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy image --severity CRITICAL --ignore-unfixed --exit-code 1 cuidarte-$i
+          done
+      - uses: actions/upload-artifact@v4
+        with: { name: sbom, path: sbom-*.json }
+
+  dinamico: # Puerta 3: funcionales, roles, E2E, carga y DAST sobre un entorno efímero con datos ficticios
+    needs: imagenes
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: docker compose up -d --build --wait --wait-timeout 120
+      - name: Regresión y casos nuevos
+        run: |
+          node QA/tests/run-api-tests.mjs
+          cd QA/e2e && npm ci && npx playwright install --with-deps chromium && npx playwright test --project=principal
+      - name: Carga nominal (p95 < 300 ms)
+        run: docker run --rm --network host -v "$PWD:/w" -w /w grafana/k6 run -e PERFIL=normal QA/performance/carga.js
+      - name: DAST (OWASP ZAP baseline)
+        run: mkdir -p QA/reports/zap && chmod 777 QA/reports/zap && docker run --rm --network host -v "$PWD/QA/reports/zap:/zap/wrk" zaproxy/zap-stable zap-baseline.py -t http://localhost:3334 -J web.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: reportes-qa, path: QA/reports }
